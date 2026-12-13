@@ -21,6 +21,8 @@ The trick is bringing it up early and casually, not as a big, stiff announcement
 
 "Fluid bonding" describes the decision to drop barrier methods with a specific person. In non-monogamous networks, that decision rarely affects only two people – it has ripple effects on everyone else connected to either of them. That is why it is worth discussing explicitly rather than letting it happen quietly: who is involved, what current test results exist, and what does this decision mean for other partners in the network? A solid fluid bonding agreement rests on three things: current test results from everyone involved, honest communication about new partners or changes, and a willingness to revisit the agreement whenever something changes. It is not a one-time decision, it is an ongoing arrangement.
 
+Which questions to settle before such an agreement and what to do if it is broken is covered in [Fluid bonding: what it means and how to agree on it](/en/blog/fluid-bonding-meaning/).
+
 ## Disclosure when a test comes back positive
 
 A positive test result is uncomfortable, but it is not a relationship emergency. The most important step is prompt, direct communication to everyone who could be affected – including your partners' partners, when relevant. Keep it factual: what the result means, what the next steps are, and what it means for shared activities in the meantime. Avoid assigning blame – most infections cannot be traced with certainty, and pointing fingers helps no one. A network where people feel safe being honest about positive results is healthier than one where fear of reactions keeps people quiet. For the medical details, talk to a doctor or a sexual health clinic – this is about the communication, not the treatment.

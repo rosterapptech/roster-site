@@ -21,6 +21,8 @@ Tricket är att ta upp ämnet tidigt och avslappnat, inte som ett stort, stelt t
 
 "Fluid bonding" beskriver beslutet att sluta använda barriärmetoder med en specifik person. I icke-monogama nätverk påverkar det beslutet sällan bara två personer – det får följdverkningar för alla andra som är kopplade till båda parter. Därför är det värt att diskutera det öppet i stället för att låta det ske i det tysta: vem är involverad, vilka aktuella testresultat finns, och vad betyder beslutet för andra partners i nätverket? En bra fluid bonding-överenskommelse vilar på tre saker: aktuella testresultat från alla inblandade, ärlig kommunikation om nya partners eller förändringar, och en vilja att se över överenskommelsen så fort något förändras. Det är inte ett engångsbeslut, utan en pågående överenskommelse.
 
+Vilka frågor ni bör reda ut före en sådan överenskommelse och vad ni gör om den bryts kan du läsa i [Fluid bonding: vad det betyder och hur ni gör överenskommelsen](/sv/blog/fluid-bonding-sv/).
+
 ## Öppenhet om ett test blir positivt
 
 Ett positivt testresultat är obehagligt, men det är ingen relationskris. Det viktigaste steget är snabb, direkt information till alla som kan beröras – även dina partners partners, när det är relevant. Håll det sakligt: vad resultatet betyder, vilka nästa steg som gäller, och vad det innebär för gemensamma aktiviteter under tiden. Undvik att peka ut skuld – de flesta infektioner kan inte spåras med säkerhet, och pekpinnar hjälper ingen. Ett nätverk där folk känner sig trygga med att vara ärliga om positiva resultat är hälsosammare än ett där rädsla för reaktioner tystar ner folk. Prata med en läkare eller en mottagning för sexuell hälsa om de medicinska detaljerna – här handlar det om kommunikationen, inte behandlingen.

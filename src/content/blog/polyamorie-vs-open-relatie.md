@@ -39,6 +39,8 @@ Polygamie wordt vaak verward met polyamorie, al was het maar omdat beide woorden
 
 Juridisch is het verschil duidelijk: polygame huwelijken worden in de meeste westerse rechtssystemen niet erkend en zijn soms zelfs strafbaar, ongeacht hoe consensueel ze beleefd worden. Polyamorie daarentegen is als relatievorm juridisch meestal onproblematisch, omdat poly mensen doorgaans helemaal geen meervoudig huwelijk nastreven, maar meerdere relaties parallel leiden zonder dat elke verbinding juridisch een huwelijk hoeft te zijn. De vergelijking gaat dus mank: bij polygamie draait het om een – meestal geweigerde – staatserkenning van meerdere gelijktijdige huwelijken, bij polyamorie speelt die vraag in de praktijk vaak helemaal niet, omdat het doel een ander is.
 
+Meer over de vormen van polygamie, de wet en waarom beide begrippen zo vaak verward worden, lees je in [Polyamorie vs. polygamie](/nl/blog/polyamorie-vs-polygamie-nl/).
+
 ## Relatieanarchie: geen opgelegde categorieën
 
 Relatieanarchie gaat nog een stap verder dan gelijkwaardige polyamorie: het wijst elke van buitenaf opgelegde hiërarchie en vaste categorie – "partner" versus "gewoon een vriendschap", "belangrijker" versus "minder belangrijk" – principieel af. Elke relatie wordt individueel vormgegeven, ongeacht of seks of romantiek een rol speelt, en ongeacht wat maatschappelijke conventies suggereren. Hoe dit precies verschilt van klassieke, ook hiërarchische polyamorie en waar de grenzen vervagen, leggen we uitgebreid uit in onze vergelijking [Relatieanarchie vs. polyamorie](/nl/blog/relatieanarchie-vs-polyamorie/).

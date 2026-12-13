@@ -39,6 +39,8 @@ Polygamie wird häufig mit Polyamorie verwechselt, schon weil beide Wörter mit 
 
 Rechtlich ist der Unterschied deutlich: Polygame Ehen werden in den meisten westlichen Rechtssystemen nicht anerkannt und sind teils sogar strafbar, unabhängig davon, wie einvernehmlich sie gelebt werden. Polyamorie dagegen ist als Beziehungsstil rechtlich meist unproblematisch, weil poly Menschen in aller Regel gar keine Mehrfachehe anstreben, sondern mehrere Partnerschaften parallel leben, ohne dass alle Verbindungen rechtlich als Ehe bestehen müssen. Der Vergleich hinkt also von Grund auf: Bei Polygamie geht es um eine – meist verweigerte – staatliche Eheanerkennung für mehrere gleichzeitige Ehen, bei Polyamorie stellt sich diese Frage in der Praxis oft gar nicht erst, weil das Ziel ein anderes ist.
 
+Mehr zu den Formen der Polygamie, zur Rechtslage in Deutschland und warum beide Begriffe so oft verwechselt werden, steht im Artikel [Polyamorie vs. Polygamie](/blog/polyamorie-vs-polygamie/).
+
 ## Beziehungsanarchie: keine vorgegebenen Kategorien
 
 Beziehungsanarchie geht noch einen Schritt weiter als egalitäre Polyamorie: Sie lehnt jede von außen vorgegebene Hierarchie und feste Kategorie – „Partner" versus „nur Freundschaft", „wichtiger" versus „weniger wichtig" – grundsätzlich ab. Jede Beziehung wird individuell verhandelt, unabhängig davon, ob Sex oder Romantik im Spiel ist, und unabhängig davon, ob gesellschaftliche Konventionen etwas anderes nahelegen. Wie genau sich das von klassischer, auch hierarchischer Polyamorie unterscheidet und wo die Übergänge fließend sind, erklären wir ausführlich in unserem Vergleich [Beziehungsanarchie vs. Polyamorie](/blog/beziehungsanarchie-vs-polyamorie/).

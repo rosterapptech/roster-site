@@ -39,6 +39,8 @@ Polygamy is often confused with polyamory, not least because both words start wi
 
 Legally, the distinction is stark: polygamous marriages aren't recognised in most Western legal systems, and in some places they're even a criminal offense, regardless of how consensually they're practised. Polyamory, by contrast, is usually legally unproblematic as a relationship style, because polyamorous people generally aren't seeking multiple legal marriages at all – they're living several partnerships in parallel without needing every connection to carry marital status. So the comparison doesn't really hold up: polygamy is about a – usually denied – state recognition of several simultaneous marriages, while for polyamory that question typically doesn't even come up, because the goal is a different one entirely.
 
+For the forms of polygamy, the legal situation and why the two terms get mixed up so often, see [Polyamory vs. polygamy](/en/blog/polyamory-vs-polygamy/).
+
 ## Relationship Anarchy: No Imposed Categories
 
 Relationship anarchy goes a step further than egalitarian polyamory: it rejects any externally imposed hierarchy and fixed category – "partner" versus "just a friend," "more important" versus "less important" – outright. Every relationship is negotiated individually, regardless of whether sex or romance is involved, and regardless of what social convention might suggest instead. For exactly how this differs from classic, even hierarchical polyamory, and where the lines blur, see our detailed comparison [Relationship Anarchy vs. Polyamory](/en/blog/relationship-anarchy-vs-polyamory/).

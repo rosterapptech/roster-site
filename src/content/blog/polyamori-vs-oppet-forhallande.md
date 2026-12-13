@@ -39,6 +39,8 @@ Polygami förväxlas ofta med polyamori, inte minst för att båda orden börjar
 
 Juridiskt är skillnaden tydlig: polygama äktenskap erkänns inte i de flesta västerländska rättssystem och är på vissa håll till och med straffbara, oavsett hur konsensuellt de levs. Polyamori däremot är som relationsform juridiskt vanligtvis oproblematiskt, eftersom poly-personer i regel inte alls eftersträvar flera äktenskap, utan lever flera förhållanden parallellt utan att alla relationer behöver ha status som äktenskap. Jämförelsen haltar alltså från grunden: polygami handlar om ett – oftast nekat – statligt erkännande av flera samtidiga äktenskap, medan den frågan i polyamori ofta inte ens uppstår i praktiken, eftersom målet är ett annat.
 
+Mer om polygamins former, lagen och varför begreppen så ofta blandas ihop kan du läsa i [Polyamori vs. polygami](/sv/blog/polyamori-vs-polygami-sv/).
+
 ## Relationsanarki: inga pålagda kategorier
 
 Relationsanarki går ännu ett steg längre än jämlik polyamori: den avvisar grundläggande varje utifrån pålagd hierarki och fast kategori – "partner" kontra "bara en vän", "viktigare" kontra "mindre viktig". Varje relation förhandlas individuellt, oavsett om sex eller romantik är inblandat, och oavsett vad sociala konventioner annars antyder. Exakt hur detta skiljer sig från klassisk, även hierarkisk polyamori, och var gränserna suddas ut, förklarar vi utförligt i vår jämförelse [Relationsanarki vs. polyamori](/sv/blog/relationsanarki-vs-polyamori-sv/).

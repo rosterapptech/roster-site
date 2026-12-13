@@ -27,7 +27,7 @@ const CLUSTER_KEYS: Record<Exclude<CtaCluster, 'general'>, string[]> = {
     'app-for-polyamory-organizing', 'finances-in-polyamory', 'what-is-a-dating-roster',
     'dating-apps-polyamory', 'polyamory-rules-agreements', 'polyamory-parenting',
   ],
-  health: ['safer-sex-polyamory', 'sti-tracking-poly-wellness'],
+  health: ['safer-sex-polyamory', 'sti-tracking-poly-wellness', 'fluid-bonding'],
   privacy: [
     'polyamory-privacy', 'dont-ask-dont-tell-polyamory', 'coming-out-polyamorous',
     'coming-out-to-parents-polyamory', 'disclosing-polyamory-dating',

@@ -39,6 +39,8 @@ Polygami forveksles ofte med polyamori, ikke mindst fordi begge ord starter med 
 
 Juridisk er forskellen tydelig: Polygame ægteskaber anerkendes ikke i de fleste vestlige retssystemer og er nogle steder ligefrem strafbare, uanset hvor konsensuelt de leves. Polyamori derimod er som relationsform juridisk som regel uproblematisk, fordi poly-mennesker som regel slet ikke søger flere ægteskaber, men lever flere parforhold parallelt uden at alle forbindelser behøver at have status som ægteskab. Sammenligningen halter altså fra bunden: Polygami handler om en – som regel afvist – statslig anerkendelse af flere samtidige ægteskaber, mens det spørgsmål i polyamori ofte slet ikke opstår i praksis, fordi målet er et andet.
 
+Mere om polygamiens former, lovgivningen og hvorfor de to begreber så tit forveksles kan du læse i [Polyamori vs. polygami](/da/blog/polyamori-vs-polygami/).
+
 ## Relationsanarki: ingen pålagte kategorier
 
 Relationsanarki går endnu et skridt videre end ligestillet polyamori: Det afviser grundlæggende ethvert udefra pålagt hierarki og enhver fast kategori – "partner" versus "bare en ven", "vigtigere" versus "mindre vigtig". Hvert forhold forhandles individuelt, uanset om sex eller romantik er involveret, og uanset hvad sociale konventioner ellers foreslår. Hvordan dette præcist adskiller sig fra klassisk, også hierarkisk polyamori, og hvor grænserne flyder sammen, forklarer vi udførligt i vores sammenligning [Relationsanarki vs. polyamori](/da/blog/relationsanarki-vs-polyamori-da/).

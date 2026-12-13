@@ -39,6 +39,8 @@ La poligamia se confunde a menudo con la poliamoria, aunque solo sea porque amba
 
 Legalmente, la diferencia es clara: los matrimonios poligámicos no están reconocidos en la mayoría de los sistemas legales occidentales, y en algunos lugares son incluso delito, sin importar cuán consensuados sean. La poliamoria, en cambio, suele ser legalmente poco problemática como estilo de relación, porque las personas poliamorosas normalmente no buscan matrimonios múltiples, sino que llevan varias relaciones en paralelo sin que todas las conexiones necesiten estatus matrimonial. La comparación, por tanto, cojea desde la base: la poligamia gira en torno a un reconocimiento estatal – normalmente denegado – de varios matrimonios simultáneos, mientras que en la poliamoria esa pregunta a menudo ni siquiera se plantea en la práctica, porque el objetivo es otro por completo.
 
+Las formas de poligamia, la situación legal y por qué se confunden tanto ambos términos están en [Poliamor vs. poligamia](/es/blog/poliamor-vs-poligamia/).
+
 ## Anarquía relacional: sin categorías impuestas
 
 La anarquía relacional va un paso más allá que la poliamoria igualitaria: rechaza de raíz cualquier jerarquía impuesta desde fuera y cualquier categoría fija – "pareja" frente a "solo una amistad", "más importante" frente a "menos importante". Cada relación se negocia de forma individual, sin importar si hay sexo o romance de por medio, y sin importar lo que sugieran las convenciones sociales. Explicamos con detalle en qué se diferencia esto de la poliamoria clásica, incluso jerárquica, y dónde se difuminan los límites, en nuestra comparativa [Anarquía relacional vs. poliamoria](/es/blog/anarquia-relacional-vs-poliamoria/).
