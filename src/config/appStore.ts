@@ -15,6 +15,7 @@
 //   feat-{lang}         Feature-Seiten
 //   test-{lang}         Polyamorie-Test
 //   map-{lang}          Polycule-Map-Generator
+//   menu-{lang}         Beziehungs-Menue
 //   rp-{lang}           Roster-Polyamorie-Landingpage
 //   sb-{lang}           Smart App Banner auf allen anderen Seiten
 

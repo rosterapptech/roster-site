@@ -87,6 +87,8 @@ Possible items on such a menu:
 
 The idea: each of these questions deserves its own answer. One relationship can go very far on care and stay completely separate on living arrangements. Another shares daily life and household but not sexuality. No combination is worth more or less than another.
 
+You can try this directly in the [relationship smorgasbord](/en/relationship-smorgasbord/): each person ticks yes, maybe or no on their own, then the comparison shows where you agree and what to talk about.
+
 These arrangements are easy to revisit in regular conversations. How to phrase agreements so they support relationships instead of constraining them is covered in [Rules vs. agreements in polyamory](/en/blog/polyamory-rules-agreements/).
 
 ## How to talk to partners about the escalator

@@ -117,7 +117,7 @@ Dort pro Kürzel: Produktseitenaufrufe, Downloads, Umsatz.
 | `b-{lang}-{key}-sb` / `sb-{lang}` | Smart App Banner (Safari iOS) |
 | `h-{lang}` | Button im Header |
 | `home-{lang}-hero` / `home-{lang}-end` | Startseite |
-| `feat-{lang}`, `test-{lang}`, `map-{lang}`, `rp-{lang}` | Feature-Seiten, Test, Polycule-Generator, Landingpage |
+| `feat-{lang}`, `test-{lang}`, `map-{lang}`, `menu-{lang}`, `rp-{lang}` | Feature-Seiten, Test, Polycule-Generator, Beziehungs-Menü, Landingpage |
 
 Bis 2026-11 lief alles über `ct=Website` (und `PolyculeMapper`) – ältere Zahlen
 stehen dort.

@@ -30,6 +30,8 @@ Relationship anarchy (RA) goes a step further and questions the categories thems
 
 Important: relationship anarchy does not mean "no commitment" or "no rules". It means the absence of predetermined hierarchy – not the absence of responsibility. Relationship anarchists absolutely do make agreements; they simply take them on consciously rather than assuming them as given.
 
+A practical tool for this is the [relationship smorgasbord](/en/relationship-smorgasbord/): each person ticks what they want from a connection – from cuddling to moving in – and the comparison shows where you agree. Free, no account, and none of it leaves your browser.
+
 ## Key differences at a glance
 
 **Focus:** Polyamory is about the number of romantic relationships. Relationship anarchy is about how all relationships are conceptualised and organised.

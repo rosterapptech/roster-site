@@ -30,6 +30,8 @@ Relationsanarki (RA) går et skridt videre og stiller spørgsmålstegn ved selve
 
 Vigtigt: relationsanarki betyder ikke "ingen forpligtelse" eller "ingen regler". Det betyder fraværet af forudbestemt hierarki – ikke fraværet af ansvar. Relationsanarkister indgår bestemt aftaler; de påtager sig dem blot bevidst frem for at tage dem for givet.
 
+Et praktisk værktøj til det er [forholdsmenuen](/da/forholdsmenu/): Hver person krydser af, hvad de vil have i en forbindelse – fra kæl til at flytte sammen – og sammenligningen viser, hvor I er enige. Gratis, uden konto, og intet forlader din browser.
+
 ## Vigtigste forskelle på et overblik
 
 **Fokus:** Polyamori handler om antallet af kærlighedsrelationer. Relationsanarki handler om, hvordan alle relationer tænkes og organiseres.

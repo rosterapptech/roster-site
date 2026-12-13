@@ -30,6 +30,8 @@ Beziehungsanarchie (englisch *Relationship Anarchy*, RA) geht einen Schritt weit
 
 Wichtig: Beziehungsanarchie bedeutet nicht „keine Verbindlichkeit" oder „keine Regeln". Es bedeutet die Abwesenheit von vorgegebener Hierarchie – nicht die Abwesenheit von Verantwortung. Beziehungsanarchisten treffen sehr wohl Absprachen, sie übernehmen sie nur bewusst, statt sie als selbstverständlich vorauszusetzen.
 
+Ein praktisches Werkzeug dafür ist das [Beziehungs-Menü](/beziehungs-menue/): Dort kreuzt jede Person für sich an, was sie in einer Verbindung möchte – von Kuscheln bis Zusammenziehen –, und der Vergleich zeigt, wo ihr euch einig seid. Kostenlos, ohne Konto, und nichts davon verlässt deinen Browser.
+
 ## Die wichtigsten Unterschiede auf einen Blick
 
 **Fokus:** Polyamorie dreht sich um die Anzahl der Liebesbeziehungen. Beziehungsanarchie dreht sich um die Art, wie alle Beziehungen gedacht und eingeordnet werden.

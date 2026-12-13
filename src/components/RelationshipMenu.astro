@@ -1,0 +1,839 @@
+---
+// Beziehungs-Menue: zwei Personen kreuzen pro Punkt Ja / Vielleicht / Nein an,
+// danach zeigt der Vergleich Einigkeit und Gespraechsbedarf.
+//
+// Laeuft zu 100 % im Browser – wie Quiz und Polycule-Studio. Kein Fetch, kein
+// API-Call, kein localStorage, keine Analytics-Events: Antworten zu Sex,
+// Safer Sex oder Kinderwunsch waeren Daten nach Art. 9 DSGVO. Mitnehmen geht
+// nur ueber Drucken/PDF oder die Zwischenablage, beides liegt bei der Person.
+//
+// Alle Punkte stehen als statisches HTML im DOM (fuer Suchmaschinen lesbar und
+// ohne JS druckbar); JS uebernimmt nur Tabs, Fortschritt und den Vergleich.
+
+export interface RelationshipMenuStrings {
+  docTitle: string;
+  personA: string;
+  personB: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  tabCompare: string;
+  yes: string;
+  maybe: string;
+  no: string;
+  /** "{n}" und "{total}" werden ersetzt */
+  progress: string;
+  /** "{name}" wird ersetzt */
+  nextPerson: string;
+  toCompare: string;
+  customTitle: string;
+  customPlaceholder: string;
+  customAdd: string;
+  customRemove: string;
+  compareIntro: string;
+  compareMatch: string;
+  compareTalk: string;
+  compareOpen: string;
+  compareEmpty: string;
+  print: string;
+  copy: string;
+  copied: string;
+  reset: string;
+  resetConfirm: string;
+  unsavedWarning: string;
+  noscript: string;
+  privacyNote: string;
+}
+
+export interface RelationshipMenuCategory {
+  id: string;
+  label: string;
+  items: { id: string; label: string }[];
+}
+
+interface Props {
+  t: RelationshipMenuStrings;
+  categories: RelationshipMenuCategory[];
+}
+
+const { t, categories } = Astro.props;
+const total = categories.reduce((n, c) => n + c.items.length, 0);
+const people = [
+  { key: 'a', label: t.personA },
+  { key: 'b', label: t.personB },
+] as const;
+const options = [
+  { v: 'y', icon: '✓', label: t.yes },
+  { v: 'm', icon: '?', label: t.maybe },
+  { v: 'n', icon: '✕', label: t.no },
+] as const;
+---
+
+<div class="rel-menu" data-rel-menu data-total={total}>
+  <script type="application/json" data-strings set:html={JSON.stringify(t)} />
+
+  <noscript><p class="rm-noscript">{t.noscript}</p></noscript>
+
+  <div class="rm-bar">
+    <div class="rm-tabs" role="tablist">
+      {people.map((p, i) => (
+        <button
+          type="button"
+          role="tab"
+          class="rm-tab"
+          id={`rm-tab-${p.key}`}
+          aria-controls={`rm-panel-${p.key}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          data-tab={p.key}
+        >
+          <span data-tab-name={p.key}>{p.label}</span>
+          <span class="rm-count" data-count={p.key}>0/{total}</span>
+        </button>
+      ))}
+      <button
+        type="button"
+        role="tab"
+        class="rm-tab"
+        id="rm-tab-compare"
+        aria-controls="rm-panel-compare"
+        aria-selected="false"
+        data-tab="compare"
+      >
+        {t.tabCompare}
+      </button>
+    </div>
+    <div class="rm-actions">
+      <button type="button" class="rm-action" data-print>{t.print}</button>
+      <button type="button" class="rm-action" data-copy>{t.copy}</button>
+      <button type="button" class="rm-action rm-action-quiet" data-reset>{t.reset}</button>
+    </div>
+  </div>
+
+  {people.map((p, i) => (
+    <div
+      class="rm-panel"
+      id={`rm-panel-${p.key}`}
+      role="tabpanel"
+      aria-labelledby={`rm-tab-${p.key}`}
+      data-panel={p.key}
+      hidden={i !== 0}
+    >
+      <label class="rm-name">
+        <span>{t.nameLabel}</span>
+        <input
+          type="text"
+          maxlength="40"
+          autocomplete="off"
+          placeholder={t.namePlaceholder}
+          data-name={p.key}
+        />
+      </label>
+
+      <p class="rm-progress" data-progress={p.key} aria-live="polite">
+        {t.progress.replace('{n}', '0').replace('{total}', String(total))}
+      </p>
+
+      <div class="rm-cats">
+        {categories.map((c) => (
+          <fieldset class="rm-cat">
+            <legend>{c.label}</legend>
+            {c.items.map((item) => (
+              <div class="rm-row" data-item={item.id}>
+                <span class="rm-label" id={`${p.key}-${item.id}-l`}>{item.label}</span>
+                <div class="rm-seg" role="radiogroup" aria-labelledby={`${p.key}-${item.id}-l`}>
+                  {options.map((o) => (
+                    <label class={`rm-opt rm-opt-${o.v}`}>
+                      <input type="radio" name={`${p.key}-${item.id}`} value={o.v} />
+                      <span><b aria-hidden="true">{o.icon}</b> {o.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </fieldset>
+        ))}
+
+        <fieldset class="rm-cat rm-custom">
+          <legend>{t.customTitle}</legend>
+          <div class="rm-custom-list" data-custom-list={p.key}></div>
+          <form class="rm-custom-add" data-custom-form={p.key}>
+            <input type="text" maxlength="80" autocomplete="off" placeholder={t.customPlaceholder} />
+            <button type="submit" class="rm-action">{t.customAdd}</button>
+          </form>
+        </fieldset>
+      </div>
+
+      <div class="rm-next">
+        {p.key === 'a' ? (
+          <button type="button" class="btn btn-primary" data-goto="b" data-next-label>
+            {t.nextPerson.replace('{name}', t.personB)}
+          </button>
+        ) : (
+          <button type="button" class="btn btn-primary" data-goto="compare">{t.toCompare}</button>
+        )}
+      </div>
+    </div>
+  ))}
+
+  <div
+    class="rm-panel"
+    id="rm-panel-compare"
+    role="tabpanel"
+    aria-labelledby="rm-tab-compare"
+    data-panel="compare"
+    hidden
+  >
+    <p class="rm-compare-intro">{t.compareIntro}</p>
+    <div class="rm-compare" data-compare></div>
+  </div>
+
+  <p class="rm-privacy">{t.privacyNote}</p>
+
+  <template data-row-template>
+    <div class="rm-row rm-row-custom">
+      <span class="rm-label"></span>
+      <div class="rm-seg" role="radiogroup">
+        {options.map((o) => (
+          <label class={`rm-opt rm-opt-${o.v}`}>
+            <input type="radio" value={o.v} />
+            <span><b aria-hidden="true">{o.icon}</b> {o.label}</span>
+          </label>
+        ))}
+      </div>
+      <button type="button" class="rm-remove" data-remove></button>
+    </div>
+  </template>
+</div>
+
+<script>
+  type Answer = 'y' | 'm' | 'n';
+  type Person = 'a' | 'b';
+  type Strings = Record<string, string>;
+
+  const ICON: Record<Answer, string> = { y: '✓', m: '?', n: '✕' };
+
+  document.querySelectorAll<HTMLElement>('[data-rel-menu]').forEach((root) => {
+    const t: Strings = JSON.parse(root.querySelector('[data-strings]')?.textContent ?? '{}');
+    const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const $$ = <T extends Element = HTMLElement>(sel: string) => [...root.querySelectorAll<T>(sel)];
+    let customSeq = 0;
+
+    const nameOf = (p: Person) =>
+      $<HTMLInputElement>(`[data-name="${p}"]`).value.trim() || (p === 'a' ? t.personA : t.personB);
+
+    /** Alle Punkte in Anzeigereihenfolge: [kategorie, id, text]. Liest aus Panel A,
+     *  dort stehen dieselben Zeilen wie in Panel B. */
+    function items(): { cat: string; id: string; label: string }[] {
+      const out: { cat: string; id: string; label: string }[] = [];
+      $$('[data-panel="a"] .rm-cat').forEach((fs) => {
+        const cat = fs.querySelector('legend')?.textContent ?? '';
+        fs.querySelectorAll<HTMLElement>('.rm-row').forEach((row) => {
+          out.push({ cat, id: row.dataset.item!, label: row.querySelector('.rm-label')?.textContent ?? '' });
+        });
+      });
+      return out;
+    }
+
+    function answer(p: Person, id: string): Answer | null {
+      const el = root.querySelector<HTMLInputElement>(`input[name="${p}-${id}"]:checked`);
+      return (el?.value as Answer) ?? null;
+    }
+
+    function answeredCount(p: Person) {
+      return $$(`[data-panel="${p}"] input[type="radio"]:checked`).length;
+    }
+
+    function updateProgress() {
+      const total = items().length;
+      (['a', 'b'] as Person[]).forEach((p) => {
+        const n = answeredCount(p);
+        $(`[data-count="${p}"]`).textContent = `${n}/${total}`;
+        $(`[data-progress="${p}"]`).textContent = t.progress
+          .replace('{n}', String(n))
+          .replace('{total}', String(total));
+      });
+    }
+
+    function updateNames() {
+      (['a', 'b'] as Person[]).forEach((p) => {
+        $(`[data-tab-name="${p}"]`).textContent = nameOf(p);
+      });
+      $('[data-next-label]').textContent = t.nextPerson.replace('{name}', nameOf('b'));
+    }
+
+    // ----- Tabs -----
+    let active = 'a';
+    function show(tab: string, focus = false) {
+      active = tab;
+      $$('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+      $$('[data-panel]').forEach((panel) => (panel.hidden = panel.dataset.panel !== tab));
+      if (tab === 'compare') renderCompare();
+      if (focus) $(`[data-tab="${tab}"]`).focus();
+      root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    $$('[data-tab]').forEach((b) => b.addEventListener('click', () => show(b.dataset.tab!)));
+    $$('[data-goto]').forEach((b) => b.addEventListener('click', () => show(b.dataset.goto!)));
+    $('[role="tablist"]').addEventListener('keydown', (e) => {
+      const order = ['a', 'b', 'compare'];
+      const i = order.indexOf(active);
+      if (e.key === 'ArrowRight') show(order[(i + 1) % 3], true);
+      else if (e.key === 'ArrowLeft') show(order[(i + 2) % 3], true);
+    });
+
+    // ----- Antworten: erneutes Antippen hebt die Auswahl wieder auf -----
+    let wasChecked = false;
+    root.addEventListener('pointerdown', (e) => {
+      const input = (e.target as HTMLElement).closest('.rm-opt')?.querySelector('input');
+      wasChecked = !!input?.checked;
+    });
+    root.addEventListener('click', (e) => {
+      const opt = (e.target as HTMLElement).closest('.rm-opt');
+      if (!opt || (e.target as HTMLElement).tagName !== 'INPUT') return;
+      const input = opt.querySelector('input')!;
+      if (wasChecked) input.checked = false;
+      wasChecked = false;
+      updateProgress();
+    });
+    root.addEventListener('change', updateProgress);
+    $$<HTMLInputElement>('[data-name]').forEach((i) => i.addEventListener('input', updateNames));
+
+    // ----- Eigene Punkte: landen in beiden Spalten -----
+    const tpl = $<HTMLTemplateElement>('[data-row-template]');
+    function addCustom(label: string) {
+      const id = `custom${++customSeq}`;
+      (['a', 'b'] as Person[]).forEach((p) => {
+        const row = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+        row.dataset.item = id;
+        const lbl = row.querySelector<HTMLElement>('.rm-label')!;
+        lbl.textContent = label;
+        lbl.id = `${p}-${id}-l`;
+        row.querySelector('.rm-seg')!.setAttribute('aria-labelledby', lbl.id);
+        row.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.name = `${p}-${id}`));
+        const rm = row.querySelector<HTMLButtonElement>('[data-remove]')!;
+        rm.textContent = '✕';
+        rm.setAttribute('aria-label', `${t.customRemove}: ${label}`);
+        rm.addEventListener('click', () => {
+          $$(`[data-item="${id}"]`).forEach((r) => r.remove());
+          updateProgress();
+        });
+        $(`[data-custom-list="${p}"]`).append(row);
+      });
+      updateProgress();
+    }
+    $$<HTMLFormElement>('[data-custom-form]').forEach((form) =>
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = form.querySelector('input')!;
+        const label = input.value.trim();
+        if (!label) return;
+        addCustom(label);
+        input.value = '';
+        input.focus();
+      }),
+    );
+
+    // ----- Vergleich -----
+    type Row = { cat: string; label: string; a: Answer | null; b: Answer | null };
+    function buckets() {
+      const match: Row[] = [];
+      const talk: Row[] = [];
+      const open: Row[] = [];
+      for (const it of items()) {
+        const r: Row = { cat: it.cat, label: it.label, a: answer('a', it.id), b: answer('b', it.id) };
+        if (!r.a && !r.b) continue;
+        if (!r.a || !r.b) open.push(r);
+        else if (r.a === r.b) match.push(r);
+        else talk.push(r);
+      }
+      // Groesster Abstand zuerst: Ja gegen Nein vor allem mit "Vielleicht".
+      talk.sort((x, y) => Number(x.a === 'm' || x.b === 'm') - Number(y.a === 'm' || y.b === 'm'));
+      // Einig: erst Ja, dann Vielleicht, dann Nein.
+      const rank = { y: 0, m: 1, n: 2 };
+      match.sort((x, y) => rank[x.a!] - rank[y.a!]);
+      return { match, talk, open };
+    }
+
+    function chip(p: Person, a: Answer | null) {
+      const span = document.createElement('span');
+      span.className = `rm-chip rm-chip-${a ?? 'none'}`;
+      const label = a ? `${ICON[a]} ${t[{ y: 'yes', m: 'maybe', n: 'no' }[a]]}` : '–';
+      span.textContent = `${nameOf(p)}: ${label}`;
+      return span;
+    }
+
+    function renderCompare() {
+      const box = $('[data-compare]');
+      box.replaceChildren();
+      const { match, talk, open } = buckets();
+      if (!answeredCount('a') || !answeredCount('b')) {
+        const p = document.createElement('p');
+        p.className = 'rm-empty';
+        p.textContent = t.compareEmpty;
+        box.append(p);
+        if (!match.length && !talk.length && !open.length) return;
+      }
+      const groups: [string, string, Row[]][] = [
+        ['talk', t.compareTalk, talk],
+        ['match', t.compareMatch, match],
+        ['open', t.compareOpen, open],
+      ];
+      for (const [key, title, rows] of groups) {
+        if (!rows.length) continue;
+        const sec = document.createElement('div');
+        sec.className = `rm-group rm-group-${key}`;
+        const h = document.createElement('h3');
+        h.textContent = `${title} (${rows.length})`;
+        const ul = document.createElement('ul');
+        for (const r of rows) {
+          const li = document.createElement('li');
+          const lbl = document.createElement('span');
+          lbl.className = 'rm-cmp-label';
+          lbl.textContent = r.label;
+          const cat = document.createElement('small');
+          cat.textContent = r.cat;
+          lbl.append(cat);
+          const chips = document.createElement('span');
+          chips.className = 'rm-chips';
+          chips.append(chip('a', r.a), chip('b', r.b));
+          li.append(lbl, chips);
+          ul.append(li);
+        }
+        sec.append(h, ul);
+        box.append(sec);
+      }
+    }
+
+    // ----- Export: Text / Drucken -----
+    function asText(): string {
+      const word = (a: Answer) => `${ICON[a]} ${t[{ y: 'yes', m: 'maybe', n: 'no' }[a]]}`;
+      if (active === 'compare') {
+        const { match, talk, open } = buckets();
+        const lines = [`${t.docTitle} – ${nameOf('a')} & ${nameOf('b')}`];
+        const fmt = (r: Row) =>
+          `• ${r.label} (${nameOf('a')}: ${r.a ? ICON[r.a] : '–'} / ${nameOf('b')}: ${r.b ? ICON[r.b] : '–'})`;
+        for (const [title, rows] of [[t.compareTalk, talk], [t.compareMatch, match], [t.compareOpen, open]] as [string, Row[]][]) {
+          if (rows.length) lines.push('', title, ...rows.map(fmt));
+        }
+        return lines.join('\n');
+      }
+      const p = active as Person;
+      const lines = [`${t.docTitle} – ${nameOf(p)}`];
+      let cat = '';
+      for (const it of items()) {
+        const a = answer(p, it.id);
+        if (!a) continue;
+        if (it.cat !== cat) {
+          cat = it.cat;
+          lines.push('', cat);
+        }
+        lines.push(`${word(a)} – ${it.label}`);
+      }
+      return lines.join('\n');
+    }
+
+    $('[data-copy]').addEventListener('click', async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      try {
+        await navigator.clipboard.writeText(asText());
+        btn.textContent = t.copied;
+        setTimeout(() => (btn.textContent = t.copy), 1800);
+      } catch {
+        // Zwischenablage gesperrt (z. B. unsicherer Kontext) – Text zum Markieren anzeigen.
+        window.prompt(t.copy, asText());
+      }
+    });
+
+    $('[data-print]').addEventListener('click', () => {
+      if (active === 'compare') renderCompare();
+      root.dataset.printTitle =
+        active === 'compare' ? `${t.docTitle} – ${nameOf('a')} & ${nameOf('b')}` : `${t.docTitle} – ${nameOf(active as Person)}`;
+      window.print();
+    });
+
+    // ----- Zuruecksetzen -----
+    $('[data-reset]').addEventListener('click', () => {
+      if (!window.confirm(t.resetConfirm)) return;
+      $$<HTMLInputElement>('input[type="radio"]').forEach((i) => (i.checked = false));
+      $$<HTMLInputElement>('[data-name]').forEach((i) => (i.value = ''));
+      $$('.rm-row-custom').forEach((r) => r.remove());
+      updateNames();
+      updateProgress();
+      show('a');
+    });
+
+    // Nichts wird gespeichert – vor dem Verlassen warnen, wenn schon etwas angekreuzt ist.
+    window.addEventListener('beforeunload', (e) => {
+      if (answeredCount('a') + answeredCount('b') === 0) return;
+      e.preventDefault();
+      e.returnValue = t.unsavedWarning;
+    });
+
+    updateNames();
+    updateProgress();
+  });
+</script>
+
+<style>
+  .rel-menu {
+    display: grid;
+    gap: 18px;
+    scroll-margin-top: 90px;
+  }
+  .rel-menu > noscript {
+    display: contents;
+  }
+
+  .rm-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .rm-tabs {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .rm-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 16px;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.92rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .rm-tab[aria-selected='true'] {
+    background: linear-gradient(135deg, var(--purple), var(--purple-deep));
+    color: #fff;
+  }
+  .rm-count {
+    font-size: 0.75rem;
+    opacity: 0.75;
+  }
+  .rm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .rm-action {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .rm-action:hover {
+    border-color: var(--purple);
+  }
+  .rm-action-quiet {
+    color: var(--text-muted);
+  }
+
+  .rm-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+  .rm-name input,
+  .rm-custom-add input {
+    flex: 1;
+    min-width: 180px;
+    max-width: 320px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    color: var(--text);
+    font: inherit;
+  }
+  .rm-name input:focus,
+  .rm-custom-add input:focus {
+    outline: 2px solid var(--purple);
+    outline-offset: 1px;
+  }
+  .rm-progress {
+    margin: 10px 0 0;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+
+  .rm-cats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .rm-cat {
+    margin: 0;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 20px 10px;
+  }
+  .rm-cat legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 8px;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--text);
+  }
+  .rm-row {
+    clear: both;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+  .rm-label {
+    flex: 1 1 160px;
+    font-size: 0.92rem;
+  }
+  .rm-seg {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .rm-opt {
+    position: relative;
+    cursor: pointer;
+  }
+  .rm-opt input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .rm-opt span {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .rm-opt b {
+    font-weight: 600;
+  }
+  .rm-opt:hover span {
+    border-color: var(--text-dim);
+  }
+  .rm-opt input:focus-visible + span {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+  }
+  .rm-opt-y input:checked + span {
+    background: var(--accent-teal);
+    border-color: var(--accent-teal);
+    color: #06201c;
+  }
+  .rm-opt-m input:checked + span {
+    background: var(--lavender);
+    border-color: var(--lavender);
+    color: #1d1536;
+  }
+  .rm-opt-n input:checked + span {
+    background: var(--accent-rose);
+    border-color: var(--accent-rose);
+    color: #2a0812;
+  }
+
+  .rm-custom {
+    grid-column: 1 / -1;
+  }
+  .rm-remove {
+    border: 0;
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 4px 6px;
+  }
+  .rm-remove:hover {
+    color: var(--accent-rose);
+  }
+  .rm-custom-add {
+    clear: both;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 0 12px;
+  }
+
+  .rm-next {
+    margin-top: 22px;
+    text-align: center;
+  }
+
+  .rm-compare-intro {
+    color: var(--text-muted);
+    margin: 0 0 16px;
+  }
+  .rm-compare :global(.rm-empty) {
+    padding: 16px 20px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+  }
+  .rm-compare :global(.rm-group) {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px 8px;
+    margin-top: 14px;
+  }
+  .rm-compare :global(.rm-group-talk) {
+    border-left-color: var(--accent-rose);
+  }
+  .rm-compare :global(.rm-group-match) {
+    border-left-color: var(--accent-teal);
+  }
+  .rm-compare :global(.rm-group h3) {
+    font-size: 1.05rem;
+    margin: 0 0 6px;
+  }
+  .rm-compare :global(.rm-group ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .rm-compare :global(.rm-group li) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 14px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+    font-size: 0.92rem;
+  }
+  .rm-compare :global(.rm-cmp-label small) {
+    display: block;
+    color: var(--text-dim);
+    font-size: 0.75rem;
+  }
+  .rm-compare :global(.rm-chips) {
+    display: inline-flex;
+    align-items: flex-start;
+    align-self: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .rm-compare :global(.rm-chip) {
+    font-size: 0.78rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .rm-compare :global(.rm-chip-y) {
+    border-color: var(--accent-teal);
+    color: var(--accent-teal);
+  }
+  .rm-compare :global(.rm-chip-m) {
+    border-color: var(--lavender);
+    color: var(--lavender);
+  }
+  .rm-compare :global(.rm-chip-n) {
+    border-color: var(--accent-rose);
+    color: var(--accent-rose);
+  }
+
+  .rm-privacy,
+  .rm-noscript {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    text-align: center;
+    max-width: 640px;
+    margin: 6px auto 0;
+  }
+
+  @media (max-width: 820px) {
+    .rm-cats {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Drucken / als PDF sichern: nur das aktive Blatt, Auswahl als Text. */
+  @media print {
+    .rel-menu {
+      color: #000;
+    }
+    .rm-bar,
+    .rm-next,
+    .rm-custom-add,
+    .rm-remove,
+    .rm-privacy,
+    .rm-progress {
+      display: none !important;
+    }
+    .rel-menu::before {
+      content: attr(data-print-title);
+      display: block;
+      font-size: 18pt;
+      font-weight: 600;
+      margin-bottom: 8pt;
+    }
+    .rm-name {
+      display: none;
+    }
+    .rm-cats {
+      grid-template-columns: 1fr 1fr;
+      gap: 8pt;
+    }
+    .rm-cat,
+    .rm-compare :global(.rm-group) {
+      background: none;
+      border: 1px solid #bbb;
+      break-inside: avoid;
+      padding: 8pt 10pt 4pt;
+    }
+    .rm-cat legend {
+      color: #000;
+      font-size: 12pt;
+    }
+    .rm-row,
+    .rm-compare :global(.rm-group li) {
+      border-top-color: #ddd;
+      padding: 3pt 0;
+      font-size: 9.5pt;
+    }
+    .rm-opt:not(:has(input:checked)) {
+      display: none;
+    }
+    .rm-opt span,
+    .rm-compare :global(.rm-chip) {
+      background: none !important;
+      color: #000 !important;
+      border-color: #888 !important;
+    }
+    .rm-compare :global(.rm-cmp-label small) {
+      color: #555;
+    }
+  }
+</style>

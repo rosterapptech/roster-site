@@ -30,6 +30,8 @@ La anarquía relacional (AR) va un paso más allá y cuestiona las propias categ
 
 Importante: la anarquía relacional no significa "sin compromiso" ni "sin reglas". Significa la ausencia de jerarquía predeterminada – no la ausencia de responsabilidad. Los anarquistas relacionales hacen acuerdos; simplemente los adoptan de forma consciente en lugar de darlos por supuestos.
 
+Una herramienta práctica para esto es el [menú de relaciones](/es/menu-de-relaciones/): cada persona marca lo que quiere en un vínculo, desde acurrucarse hasta vivir juntos, y la comparación muestra en qué coincidís. Gratis, sin cuenta y sin que nada salga de tu navegador.
+
 ## Diferencias clave de un vistazo
 
 **Enfoque:** El poliamor trata del número de relaciones románticas. La anarquía relacional trata de cómo se conciben y organizan todas las relaciones.

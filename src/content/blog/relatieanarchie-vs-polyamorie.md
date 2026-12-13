@@ -30,6 +30,8 @@ RelatieAnarchie (RA) gaat een stap verder en stelt de categorieën zelf ter disc
 
 Belangrijk: relatieAnarchie betekent niet "geen verbintenis" of "geen regels". Het betekent de afwezigheid van vooraf bepaalde hiërarchie – niet de afwezigheid van verantwoordelijkheid. RelatieAnarchisten maken wel degelijk afspraken; ze nemen die alleen bewust op zich in plaats van ze als vanzelfsprekend te beschouwen.
 
+Een praktisch hulpmiddel hiervoor is de [relatie-menukaart](/nl/relatie-menukaart/): ieder vinkt aan wat hij of zij in een verbinding wil – van knuffelen tot samenwonen – en de vergelijking laat zien waar jullie het eens zijn. Gratis, zonder account, en niets ervan verlaat je browser.
+
 ## Belangrijkste verschillen op een rij
 
 **Focus:** Polyamorie gaat over het aantal liefdesrelaties. RelatieAnarchie gaat over hoe alle relaties worden gedacht en georganiseerd.

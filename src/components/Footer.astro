@@ -3,6 +3,7 @@ import Vio from './Vio.astro';
 import { t, type Lang } from '../i18n/ui';
 import { rosterPolyPath } from '../i18n/rosterPolyPath';
 import { polyculePath } from '../i18n/polyculePath';
+import { menuPath } from '../i18n/menuPath';
 
 interface Props {
   lang?: Lang;
@@ -39,6 +40,7 @@ const year = new Date().getFullYear();
         <a href={`${base}/appinfo/datenschutzrichtlinie/`}>{tr('footer.app.privacy')}</a>
         <a href={rosterPolyPath(lang)}>{tr('footer.rosterpoly')}</a>
         <a href={polyculePath(lang)}>{tr('footer.polycule')}</a>
+        <a href={menuPath(lang)}>{tr('footer.menu')}</a>
       </nav>
 
       <nav class="links" aria-label="Sprache / Language">

@@ -87,6 +87,8 @@ Mögliche Punkte auf so einem Menü:
 
 Die Idee dahinter: Jede dieser Fragen verdient eine eigene Antwort. Eine Beziehung kann auf dem Punkt Fürsorge sehr weit gehen und beim Wohnen ganz getrennt bleiben. Eine andere teilt Alltag und Haushalt, aber keine Sexualität. Keine Kombination ist mehr oder weniger wert.
 
+Ausprobieren kannst du das direkt im [Beziehungs-Menü](/beziehungs-menue/): Jede Person kreuzt für sich Ja, Vielleicht oder Nein an, danach zeigt der Vergleich, wo ihr euch einig seid und worüber ihr reden solltet.
+
 Solche Absprachen lassen sich gut in regelmäßigen Gesprächen überprüfen. Wie ihr Vereinbarungen so formuliert, dass sie Beziehungen tragen statt einengen, steht in [Regeln vs. Vereinbarungen in der Polyamorie](/blog/polyamorie-regeln-vereinbarungen/).
 
 ## Wie du mit Partnern über die Rolltreppe sprichst
