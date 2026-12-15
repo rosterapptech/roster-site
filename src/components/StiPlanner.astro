@@ -1,0 +1,273 @@
+---
+// STI-Test-Rechner: aus dem Datum eines Kontakts werden die Tage, ab denen
+// Tests verlaesslich sind, dazu optional der naechste Routinetest. Export als
+// Kalenderdatei (.ics, auf Wunsch mit neutralem Titel), Druck oder Text.
+//
+// Laeuft zu 100 % im Browser: Gesundheitsdaten nach Art. 9 DSGVO.
+//
+// Die Fristen (WINDOWS) liegen bewusst am vorsichtigen Ende der offiziellen
+// Angaben, geprueft im Dezember 2026. Quellen: STI_SOURCES in stiContent.ts.
+//   14 Tage  Chlamydien, Gonorrhoe       SH:24: 2 Wochen; CDC: 1–2 Wochen
+//   45 Tage  HIV-Labortest (Ag/Ak)       CDC: 18–45 Tage; RKI: max. 6 Wochen
+//            Syphilis, erster Test       CDC: 4–6 Wochen
+//   90 Tage  Syphilis, Abschluss         CDC: 3 Monate; SH:24: 12 Wochen; RKI: 8–10 Wochen
+//            HIV-Schnell-/Selbsttest     CDC: bis 90 Tage
+// Aendert sich eine Frist, auch die Texte in stiContent.ts anpassen.
+import ToolActions from './ToolActions.astro';
+import type { StiStrings } from '../i18n/stiContent';
+import type { ToolCommon } from '../i18n/toolPage';
+
+interface Props {
+  t: StiStrings;
+  common: ToolCommon;
+}
+
+const { t, common } = Astro.props;
+const WINDOWS = [14, 45, 90];
+const RHYTHM = [3, 6, 12];
+---
+
+<div class="tl" data-sti data-windows={WINDOWS.join(',')}>
+  <script type="application/json" data-strings set:html={JSON.stringify(t)} />
+  <noscript><p class="tl-note">{common.noscript}</p></noscript>
+
+  <div class="tl-form">
+    <fieldset class="tl-box">
+      <legend>{t.contactTitle}</legend>
+      <p class="tl-help">{t.contactHelp}</p>
+      <label class="tl-field">
+        <span>{t.contactLabel}</span>
+        <input type="date" data-contact autocomplete="off" />
+      </label>
+    </fieldset>
+
+    <fieldset class="tl-box">
+      <legend>{t.routineTitle}</legend>
+      <p class="tl-help">{t.routineHelp}</p>
+      <label class="tl-field">
+        <span>{t.lastLabel}</span>
+        <input type="date" data-last autocomplete="off" />
+      </label>
+      <label class="tl-field">
+        <span>{t.rhythmLabel}</span>
+        <select data-rhythm autocomplete="off">
+          {RHYTHM.map((m, i) => <option value={m}>{t.rhythmOptions[i]}</option>)}
+        </select>
+      </label>
+    </fieldset>
+
+    <div class="tl-box">
+      <label class="tl-opt">
+        <input type="checkbox" data-neutral checked autocomplete="off" />
+        <span>{t.neutralLabel}</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="tl-result">
+    <ToolActions title={t.resultTitle} common={common}>
+      <button type="button" class="tl-btn tl-btn-main" data-ics disabled>{t.calendar}</button>
+    </ToolActions>
+    <slot name="after-export" />
+    <div class="tl-doc" data-doc aria-live="polite">
+      <p class="tl-muted">{t.empty}</p>
+    </div>
+    <p class="sti-warn"><strong>{t.symptomsTitle}</strong> {t.symptomsText}</p>
+    <p class="tl-note">{t.disclaimer}</p>
+    <p class="tl-note">{common.privacyNote}</p>
+  </div>
+</div>
+
+<script>
+  import { addDays, addMonths, el, exported, wireActions } from '../scripts/toolActions';
+  import type { StiStrings } from '../i18n/stiContent';
+
+  interface Entry {
+    date: Date;
+    title: string;
+    text: string;
+    cal: string;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-sti]').forEach((root) => {
+    const t: StiStrings = JSON.parse(root.querySelector('[data-strings]')?.textContent ?? '{}');
+    const windows = (root.dataset.windows ?? '').split(',').map(Number);
+    const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const contactEl = $<HTMLInputElement>('[data-contact]');
+    const lastEl = $<HTMLInputElement>('[data-last]');
+    const rhythmEl = $<HTMLSelectElement>('[data-rhythm]');
+    const neutralEl = $<HTMLInputElement>('[data-neutral]');
+    const icsBtn = $<HTMLButtonElement>('[data-ics]');
+    const doc = $('[data-doc]');
+
+    const fmt = new Intl.DateTimeFormat(document.documentElement.lang || 'de', { dateStyle: 'long' });
+    const today = () => addDays(new Date(), 0);
+    const iso = (d: Date) =>
+      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    contactEl.max = lastEl.max = iso(today());
+
+    /** Datum aus dem Feld in Ortszeit; null bei leer, Zukunft oder Unsinn. */
+    function read(input: HTMLInputElement): Date | null {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value);
+      if (!m || Number(m[1]) < 1950) return null;
+      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return d > today() ? null : d;
+    }
+
+    function plan() {
+      const contact = read(contactEl);
+      const last = read(lastEl);
+      const tests: Entry[] = contact
+        ? windows.map((days, i) => ({ date: addDays(contact, days), ...t.windows[i] }))
+        : [];
+      const routine: Entry | null = last
+        ? { date: addMonths(last, Number(rhythmEl.value)), ...t.routine }
+        : null;
+      // Datumsvergleich in Kalendertagen: am 3. Tag danach koennen die 72 Stunden
+      // noch laufen, deshalb zaehlt er mit.
+      const pep = !!contact && addDays(contact, 3) >= today();
+      return { tests, routine, pep };
+    }
+
+    const when = (d: Date) =>
+      (d <= today() ? t.since : t.from).replace('{date}', fmt.format(d));
+
+    /** Nur kuenftige Termine gehoeren in den Kalender. */
+    const upcoming = () => {
+      const { tests, routine } = plan();
+      return [...tests, ...(routine ? [routine] : [])].filter((e) => e.date > today());
+    };
+
+    function block(e: Entry, head: string) {
+      const n = el('div', '', 'sti-step');
+      n.append(el('p', head, 'sti-when'), el('h3', e.title), el('p', e.text, 'tl-muted'));
+      return n;
+    }
+
+    function routineHead(d: Date) {
+      return d < today() ? t.overdue.replace('{date}', fmt.format(d)) : fmt.format(d);
+    }
+
+    function render() {
+      const { tests, routine, pep } = plan();
+      const any = tests.length > 0 || !!routine;
+      setReady(any);
+      icsBtn.disabled = !upcoming().length;
+      doc.replaceChildren();
+      const invalid = [contactEl, lastEl].some((i) => i.value && !read(i));
+      if (invalid) doc.append(el('p', t.invalid, 'sti-invalid'));
+      if (!any) {
+        if (!invalid) doc.append(el('p', t.empty, 'tl-muted'));
+        return;
+      }
+      if (pep) {
+        const n = el('div', '', 'sti-pep');
+        n.append(el('h3', t.pepTitle), el('p', t.pepText));
+        doc.append(n);
+      }
+      tests.forEach((e) => doc.append(block(e, when(e.date))));
+      if (routine) doc.append(block(routine, routineHead(routine.date)));
+      if (tests.length) doc.append(el('p', t.until, 'tl-muted sti-until'));
+    }
+
+    function asText() {
+      const { tests, routine, pep } = plan();
+      const out = [t.resultTitle];
+      if (pep) out.push('', `! ${t.pepTitle}`, t.pepText);
+      for (const e of tests) out.push('', when(e.date), e.title, e.text);
+      if (routine) out.push('', routineHead(routine.date), routine.title, routine.text);
+      out.push('', `${t.symptomsTitle} ${t.symptomsText}`, '', t.disclaimer);
+      return out.join('\n');
+    }
+
+    function ics() {
+      const ymd = (d: Date) => iso(d).replaceAll('-', '');
+      const esc = (s: string) => s.replace(/([\\,;])/g, '\\$1');
+      const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+      // Auch Kennungen neutral halten: im Kalender soll nichts auf das Thema deuten.
+      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Reminder//EN', 'CALSCALE:GREGORIAN'];
+      upcoming().forEach((e, i) => {
+        const title = esc(neutralEl.checked ? t.neutralTitle : e.cal);
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:${Date.now()}-${i}@reminder`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART;VALUE=DATE:${ymd(e.date)}`,
+          `DTEND;VALUE=DATE:${ymd(addDays(e.date, 1))}`,
+          `SUMMARY:${title}`,
+          'TRANSP:TRANSPARENT',
+          'BEGIN:VALARM',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${title}`,
+          'TRIGGER:PT9H',
+          'END:VALARM',
+          'END:VEVENT',
+        );
+      });
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n') + '\r\n';
+    }
+
+    const setReady = wireActions(root, {
+      asText,
+      reset: () => {
+        contactEl.value = lastEl.value = '';
+        rhythmEl.selectedIndex = 0;
+        neutralEl.checked = true;
+        render();
+      },
+    });
+
+    icsBtn.addEventListener('click', () => {
+      const url = URL.createObjectURL(new Blob([ics()], { type: 'text/calendar;charset=utf-8' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'reminder.ics';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      exported(root);
+    });
+
+    root.addEventListener('input', render);
+    render();
+  });
+</script>
+
+<style is:global>
+  .sti-step + .sti-step,
+  .sti-pep + .sti-step {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .sti-when {
+    color: var(--lavender);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+  }
+  .sti-until {
+    margin-top: 18px !important;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .sti-pep {
+    border: 1px solid var(--accent-rose);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 0.92rem;
+  }
+  .sti-pep h3 {
+    color: var(--accent-rose);
+  }
+  .sti-invalid {
+    color: var(--accent-rose);
+  }
+  .sti-warn {
+    margin: 14px 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .sti-warn strong {
+    color: var(--text);
+  }
+</style>

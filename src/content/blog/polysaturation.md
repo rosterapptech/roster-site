@@ -63,6 +63,8 @@ Polysaturation rarely announces itself with a clear moment. It usually creeps in
 
 Everyone recognises some of these in a busy week. But if several of them persist for weeks, you are probably not just tired but saturated.
 
+To see whether your week still has room on paper, try the [polysaturation calculator](/en/polysaturation-calculator/): enter your free time, add your relationships and check the warning signs. It’s free, and nothing leaves your browser.
+
 ## Saturation or avoidance?
 
 An honest question belongs here: is your capacity really exhausted, or are you using “polysaturated” as a convenient way out?

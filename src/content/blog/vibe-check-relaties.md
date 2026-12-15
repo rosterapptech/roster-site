@@ -62,6 +62,8 @@ De routine ziet er per situatie anders uit. Heb je één relatie of woon je same
 
 In een groter polykule met drie, vier of meer verbindingen wordt de vibe-check daarentegen bijna onmisbaar. Bij zoveel mensen volstaat het geheugen alleen niet meer om bij te houden wie recent hoeveel aandacht heeft gekregen – herinnering is selectief, en de luidste relatie wint bijna altijd van de stilste. Hier helpt het om elke verbinding bewust apart langs te lopen in plaats van te vertrouwen op een vaag totaalgevoel, en echt op te schrijven welk weer er op dit moment waar heerst. Precies voor dit overzicht loont een systeem dat de inschattingen zichtbaar maakt in plaats van ze alleen in je hoofd te bewaren.
 
+Wil je er daarna samen over praten? Het [template voor een relatie-check-in](/nl/relatie-check-in-template/) maakt van jullie tijd en thema’s een kant-en-klare leidraad met vragen, om te printen of als tekst.
+
 ## Hoe Roster je daarmee helpt
 
 Precies voor deze routine hebben we het **Vibe-Radar** in **Roster** gebouwd: je kunt per verbinding een weerssituatie vastleggen – van zonnig tot radiostilte – en ziet in één oogopslag welke relatie momenteel wat aandacht kan gebruiken.

@@ -1,0 +1,310 @@
+---
+// Check-in-Generator: stellt aus Zeit und Themen einen Gespraechsleitfaden in
+// vier Schritten zusammen (Ablauf wie im Artikel check-ins-polyamory). Laeuft
+// zu 100 % im Browser. Alle Fragen stehen zusaetzlich als statisches HTML in
+// den Themen, lesbar ohne JS und fuer Suchmaschinen.
+import ToolActions from './ToolActions.astro';
+import type { CheckinStrings, CheckinTopic } from '../i18n/checkinContent';
+import type { ToolCommon } from '../i18n/toolPage';
+
+interface Props {
+  t: CheckinStrings;
+  topics: CheckinTopic[];
+  common: ToolCommon;
+}
+
+const { t, topics, common } = Astro.props;
+const LENGTHS = [15, 30, 45];
+const NEXT_DAYS = [0, 7, 14, 28];
+/** Vorausgewaehlte Themen */
+const PRESET = 2;
+---
+
+<div class="tl" data-checkin>
+  <script type="application/json" data-strings set:html={JSON.stringify({ ...t, topics })} />
+  <noscript><p class="tl-note">{common.noscript}</p></noscript>
+
+  <div class="tl-form">
+    <fieldset class="tl-box">
+      <legend>{t.frameTitle}</legend>
+      <label class="tl-field">
+        <span>{t.namesLabel}</span>
+        <input type="text" maxlength="80" autocomplete="off" placeholder={t.namesPlaceholder} data-names />
+      </label>
+      <label class="tl-field">
+        <span>{t.lengthLabel}</span>
+        <select data-length autocomplete="off">
+          {LENGTHS.map((m) => <option value={m} selected={m === 30}>{t.minutes.replace('{n}', String(m))}</option>)}
+        </select>
+      </label>
+      <label class="tl-field">
+        <span>{t.nextLabel}</span>
+        <select data-next autocomplete="off">
+          {NEXT_DAYS.map((d, i) => <option value={d} selected={d === 14}>{t.nextOptions[i]}</option>)}
+        </select>
+      </label>
+    </fieldset>
+
+    <fieldset class="tl-box">
+      <legend>{t.topicsTitle}</legend>
+      <p class="tl-help">{t.topicsHelp}</p>
+      {topics.map((topic, i) => (
+        <div class="ci-topic">
+          <label class="tl-opt">
+            <input type="checkbox" value={i} checked={i < PRESET} data-topic autocomplete="off" />
+            <span>{topic.label}</span>
+          </label>
+          <details>
+            <summary>{t.showQuestions}</summary>
+            <ul>{topic.questions.map((q) => <li>{q}</li>)}</ul>
+          </details>
+        </div>
+      ))}
+      <label class="tl-field">
+        <span>{t.ownLabel}</span>
+        <input type="text" maxlength="200" autocomplete="off" placeholder={t.ownPlaceholder} data-own />
+      </label>
+    </fieldset>
+  </div>
+
+  <div class="tl-result">
+    <ToolActions title={t.resultTitle} common={common}>
+      <button type="button" class="tl-btn tl-btn-main" data-shuffle>{t.shuffle}</button>
+    </ToolActions>
+    <slot name="after-export" />
+    <div class="tl-doc" data-doc></div>
+    <p class="tl-note">{common.privacyNote}</p>
+  </div>
+</div>
+
+<script>
+  import { addDays, el, wireActions } from '../scripts/toolActions';
+  import type { CheckinStrings, CheckinTopic } from '../i18n/checkinContent';
+
+  /** Minuten je Schritt und Zahl der Fragen fuer Rueckblick und Themen. */
+  const PLANS: Record<string, { mins: number[]; look: number; topics: number }> = {
+    15: { mins: [2, 4, 7, 2], look: 1, topics: 2 },
+    30: { mins: [3, 8, 14, 5], look: 2, topics: 4 },
+    45: { mins: [5, 10, 22, 8], look: 2, topics: 6 },
+  };
+
+  interface Pick {
+    text: string;
+    pool: string[];
+  }
+
+  const shuffled = <T,>(list: T[]): T[] => {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-checkin]').forEach((root) => {
+    const t: CheckinStrings & { topics: CheckinTopic[] } = JSON.parse(
+      root.querySelector('[data-strings]')?.textContent ?? '{}',
+    );
+    const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const $$ = <T extends Element = HTMLElement>(sel: string) => [...root.querySelectorAll<T>(sel)];
+    const namesEl = $<HTMLInputElement>('[data-names]');
+    const lengthEl = $<HTMLSelectElement>('[data-length]');
+    const nextEl = $<HTMLSelectElement>('[data-next]');
+    const ownEl = $<HTMLInputElement>('[data-own]');
+    const topicEls = $$<HTMLInputElement>('[data-topic]');
+    const doc = $('[data-doc]');
+    const fmt = new Intl.DateTimeFormat(document.documentElement.lang || 'de', { dateStyle: 'long' });
+
+    /** Fragen je Schritt: Ankommen, Rueckblick, Themen, Absprache */
+    let picks: Pick[][] = [];
+
+    const take = (pool: string[], n: number): Pick[] =>
+      shuffled(pool).slice(0, n).map((text) => ({ text, pool }));
+
+    /** Reihum aus den gewaehlten Themen ziehen, damit jedes vorkommt. Ohne
+     *  Auswahl aus allen. */
+    function takeTopics(n: number): Pick[] {
+      const chosen = topicEls.filter((i) => i.checked).map((i) => t.topics[Number(i.value)]);
+      const piles = shuffled(chosen.length ? chosen : t.topics).map((x) => take(x.questions, x.questions.length));
+      const out: Pick[] = [];
+      for (let i = 0; out.length < n && piles.some((p) => p.length); i++) {
+        const next = piles[i % piles.length].shift();
+        if (next) out.push(next);
+      }
+      return out;
+    }
+
+    const plan = () => PLANS[lengthEl.value];
+
+    function draw() {
+      picks = [take(t.arrive, 1), take(t.look, plan().look), takeTopics(plan().topics), take(t.close, 1)];
+    }
+
+    const nextLine = () => {
+      const days = Number(nextEl.value);
+      return days ? t.nextOn.replace('{date}', fmt.format(addDays(new Date(), days))) : '';
+    };
+    const head = (i: number) => `${i + 1}. ${t.stepNames[i]}`;
+    const mins = (i: number) => t.minutes.replace('{n}', String(plan().mins[i]));
+
+    function question(p: Pick, step: number, i: number) {
+      const li = el('li');
+      li.append(el('span', p.text));
+      const btn = el('button', '↻', 'ci-swap tl-noprint') as HTMLButtonElement;
+      btn.type = 'button';
+      btn.title = t.swap;
+      btn.setAttribute('aria-label', `${t.swap}: ${p.text}`);
+      btn.addEventListener('click', () => {
+        const used = new Set(picks[step].map((x) => x.text));
+        const rest = p.pool.filter((q) => !used.has(q));
+        if (rest.length) p.text = shuffled(rest)[0];
+        render();
+        doc.querySelectorAll('ol')[step]?.querySelectorAll<HTMLElement>('.ci-swap')[i]?.focus();
+      });
+      li.append(btn);
+      return li;
+    }
+
+    function render() {
+      doc.replaceChildren();
+      const names = namesEl.value.trim();
+      doc.append(el('p', t.docTitle, 'ci-title'));
+      doc.append(el('p', [names, fmt.format(new Date())].filter(Boolean).join(' · '), 'tl-muted'));
+      picks.forEach((list, step) => {
+        const h = el('h3', head(step));
+        h.append(el('span', mins(step), 'ci-min'));
+        const ol = el('ol');
+        list.forEach((p, i) => ol.append(question(p, step, i)));
+        const own = ownEl.value.trim();
+        if (step === 2 && own) ol.append(el('li', own));
+        doc.append(h, ol);
+      });
+      doc.append(el('p', t.agreed, 'ci-agreed'), el('div', '', 'ci-line'));
+      const next = nextLine();
+      if (next) doc.append(el('p', next, 'tl-muted'));
+    }
+
+    function asText() {
+      const names = namesEl.value.trim();
+      const own = ownEl.value.trim();
+      const out = [names ? `${t.docTitle} – ${names}` : t.docTitle, fmt.format(new Date())];
+      picks.forEach((list, step) => {
+        out.push('', `${head(step)} (${mins(step)})`, ...list.map((p) => `• ${p.text}`));
+        if (step === 2 && own) out.push(`• ${own}`);
+      });
+      out.push('', `${t.agreed} `);
+      const next = nextLine();
+      if (next) out.push(next);
+      return out.join('\n');
+    }
+
+    const redraw = () => {
+      draw();
+      render();
+    };
+
+    const setReady = wireActions(root, {
+      asText,
+      reset: () => {
+        $$<HTMLInputElement | HTMLSelectElement>('input, select').forEach((i) => {
+          if (i instanceof HTMLSelectElement) {
+            i.value = [...i.options].find((o) => o.defaultSelected)?.value ?? i.options[0].value;
+          } else if (i.type === 'checkbox') i.checked = i.defaultChecked;
+          else i.value = '';
+        });
+        redraw();
+      },
+    });
+
+    $('[data-shuffle]').addEventListener('click', redraw);
+    root.addEventListener('input', (e) => {
+      const target = e.target as HTMLElement;
+      // Namen, eigene Frage und Termin lassen die gezogenen Fragen stehen.
+      if (target === lengthEl || target.matches('[data-topic]')) redraw();
+      else render();
+    });
+
+    setReady(true);
+    redraw();
+  });
+</script>
+
+<style is:global>
+  .ci-topic {
+    border-top: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .ci-topic details {
+    padding-left: 32px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .ci-topic summary {
+    cursor: pointer;
+    padding: 4px 0;
+  }
+  .ci-topic ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+  .ci-topic li {
+    margin: 5px 0;
+  }
+  .ci-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+  }
+  .tl-doc h3 .ci-min {
+    margin-left: 10px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--lavender);
+    white-space: nowrap;
+  }
+  [data-checkin] .tl-doc h3 {
+    margin: 20px 0 4px;
+  }
+  [data-checkin] .tl-doc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  [data-checkin] .tl-doc li {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 0.95rem;
+    break-inside: avoid;
+  }
+  .ci-swap {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    margin: -6px 0;
+    padding: 0;
+    font-size: 1.1rem;
+    line-height: 1;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .ci-swap:hover {
+    color: var(--text);
+    border-color: var(--purple);
+  }
+  .ci-agreed {
+    margin-top: 20px !important;
+    font-weight: 500;
+  }
+  .ci-line {
+    height: 32px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+</style>

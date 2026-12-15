@@ -1,0 +1,205 @@
+/* Gemeinsame Bausteine der Rechner und Generatoren (ToolPage.astro).
+   Praefix tl-, weil global: die Ergebnisse entstehen per JS und tragen
+   deshalb keine Astro-Scope-Klassen. */
+.tl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.tl > noscript {
+  grid-column: 1 / -1;
+}
+.tl [hidden] {
+  display: none !important;
+}
+.tl-form {
+  display: grid;
+  gap: 16px;
+}
+.tl-box {
+  margin: 0;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.tl-box > legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--text);
+}
+.tl-box > legend + * {
+  clear: both;
+}
+.tl-help {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.tl-field {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.tl input[type='text'],
+.tl input[type='date'],
+.tl select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  box-sizing: border-box;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  color: var(--text);
+  color-scheme: dark;
+  font: inherit;
+  /* Unter 16px zoomt Safari auf dem iPhone beim Antippen hinein. */
+  font-size: 16px;
+}
+.tl input:focus-visible,
+.tl select:focus-visible,
+.tl button:focus-visible,
+.tl summary:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 1px;
+}
+.tl input[type='range'] {
+  width: 100%;
+  accent-color: var(--purple);
+}
+.tl-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 0;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.tl-opt + .tl-opt {
+  border-top: 1px solid var(--border);
+}
+.tl-opt input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--purple);
+  cursor: pointer;
+}
+
+.tl-result {
+  position: sticky;
+  top: 90px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+.tl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.tl-bar h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.tl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tl-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.tl-btn:hover:not(:disabled) {
+  border-color: var(--purple);
+}
+.tl-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.tl-btn-main:not(:disabled) {
+  background: linear-gradient(135deg, var(--purple), var(--purple-deep));
+  border-color: transparent;
+  color: #fff;
+}
+.tl-doc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+.tl-doc p {
+  margin: 0;
+}
+.tl-doc h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+.tl-muted {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.tl-note {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin: 12px 0 0;
+}
+
+@media (max-width: 820px) {
+  .tl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tl-result {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* Drucken / als PDF sichern: nur das Ergebnis. */
+@media print {
+  .tl {
+    display: block;
+  }
+  .tl-form,
+  .tl-bar,
+  .tl-note,
+  .tl-noprint {
+    display: none !important;
+  }
+  .tl-result {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .tl-doc {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  .tl-doc * {
+    color: #000 !important;
+    border-color: #bbb !important;
+  }
+}

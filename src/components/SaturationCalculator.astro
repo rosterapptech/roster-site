@@ -1,0 +1,320 @@
+---
+// Polysaturation-Rechner: stellt freie Zeitfenster pro Woche (Abende und freie
+// Tageshaelften) dem gegenueber, was die Beziehungen brauchen, und gleicht das
+// mit Warnsignalen ab. Laeuft zu 100 % im Browser.
+//
+// Faustregeln, keine Wissenschaft – so steht es auch auf der Seite:
+//   - "Braucht gerade mehr" zaehlt anderthalbfach (EXTRA).
+//   - Ueber 75 % verplant gilt als gut gefuellt, ueber 100 % als zu viel.
+//   - Ab 3 Warnsignalen warnt das Ergebnis, auch wenn die Zeit rechnerisch reicht.
+import ToolActions from './ToolActions.astro';
+import type { SaturationStrings } from '../i18n/saturationContent';
+import type { ToolCommon } from '../i18n/toolPage';
+
+interface Props {
+  t: SaturationStrings;
+  common: ToolCommon;
+}
+
+const { t, common } = Astro.props;
+/** Treffen pro Woche, Reihenfolge wie t.rhythmOptions */
+const RHYTHM = [0.25, 0.5, 1, 2, 3, 4, 5];
+const RANGES = [
+  { key: 'evenings', label: t.evenings, max: 7, value: 4 },
+  { key: 'halfdays', label: t.halfdays, max: 4, value: 2 },
+  { key: 'own', label: t.own, max: 7, value: 2 },
+];
+---
+
+<div class="tl" data-sat>
+  <script type="application/json" data-strings set:html={JSON.stringify(t)} />
+  <noscript><p class="tl-note">{common.noscript}</p></noscript>
+
+  <div class="tl-form">
+    <fieldset class="tl-box">
+      <legend>{t.timeTitle}</legend>
+      <p class="tl-help">{t.timeHelp}</p>
+      {RANGES.map((r) => (
+        <label class="tl-field">
+          <span class="sat-range"><span>{r.label}</span><output data-out={r.key}>{r.value}</output></span>
+          <input type="range" min="0" max={r.max} step="1" value={r.value} data-range={r.key} data-default={r.value} autocomplete="off" />
+        </label>
+      ))}
+    </fieldset>
+
+    <fieldset class="tl-box">
+      <legend>{t.relTitle}</legend>
+      <p class="tl-help">{t.relHelp}</p>
+      <div data-rows></div>
+      <button type="button" class="tl-btn" data-add>{t.add}</button>
+      <template data-row>
+        <div class="sat-row" data-rel>
+          <div class="sat-row-head">
+            <input type="text" maxlength="40" autocomplete="off" placeholder={t.namePlaceholder} aria-label={t.namePlaceholder} data-name />
+            <button type="button" class="sat-remove" data-remove aria-label={t.remove} title={t.remove}>✕</button>
+          </div>
+          <select data-rhythm aria-label={t.rhythmLabel} autocomplete="off">
+            {RHYTHM.map((v, i) => <option value={v} selected={v === 1}>{t.rhythmOptions[i]}</option>)}
+          </select>
+          <label class="tl-opt">
+            <input type="checkbox" data-more autocomplete="off" />
+            <span>{t.more}</span>
+          </label>
+        </div>
+      </template>
+    </fieldset>
+
+    <fieldset class="tl-box">
+      <legend>{t.signalsTitle}</legend>
+      <p class="tl-help">{t.signalsHelp}</p>
+      {t.signals.map((s) => (
+        <label class="tl-opt">
+          <input type="checkbox" data-signal autocomplete="off" />
+          <span>{s}</span>
+        </label>
+      ))}
+    </fieldset>
+  </div>
+
+  <div class="tl-result">
+    <ToolActions title={t.resultTitle} common={common} />
+    <slot name="after-export" />
+    <div class="tl-doc" data-doc aria-live="polite"></div>
+    <p class="tl-note">{t.ruleNote}</p>
+    <p class="tl-note">{common.privacyNote}</p>
+  </div>
+</div>
+
+<script>
+  import { el, wireActions } from '../scripts/toolActions';
+  import type { SaturationStrings } from '../i18n/saturationContent';
+
+  const EXTRA = 1.5;
+  const FULL = 0.75;
+  const SIGNALS_WARN = 3;
+  const MAX_ROWS = 12;
+
+  document.querySelectorAll<HTMLElement>('[data-sat]').forEach((root) => {
+    const t: SaturationStrings = JSON.parse(root.querySelector('[data-strings]')?.textContent ?? '{}');
+    const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const $$ = <T extends Element = HTMLElement>(sel: string) => [...root.querySelectorAll<T>(sel)];
+    const rows = $('[data-rows]');
+    const tpl = $<HTMLTemplateElement>('[data-row]');
+    const addBtn = $<HTMLButtonElement>('[data-add]');
+    const doc = $('[data-doc]');
+    const lang = document.documentElement.lang || 'de';
+    const num = new Intl.NumberFormat(lang, { maximumFractionDigits: 2 });
+    const pct = new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: 0 });
+
+    function addRow() {
+      rows.append(tpl.content.cloneNode(true));
+      addBtn.disabled = rows.children.length >= MAX_ROWS;
+    }
+
+    function calc() {
+      const r = Object.fromEntries(
+        $$<HTMLInputElement>('[data-range]').map((i) => [i.dataset.range!, Number(i.value)]),
+      );
+      const capacity = Math.max(0, r.evenings + r.halfdays - r.own);
+      const rels = $$('[data-rel]').map((row, i) => {
+        const more = row.querySelector<HTMLInputElement>('[data-more]')!.checked;
+        const base = Number(row.querySelector<HTMLSelectElement>('[data-rhythm]')!.value);
+        return {
+          name:
+            row.querySelector<HTMLInputElement>('[data-name]')!.value.trim() ||
+            t.unnamed.replace('{n}', String(i + 1)),
+          slots: base * (more ? EXTRA : 1),
+        };
+      });
+      const load = rels.reduce((sum, x) => sum + x.slots, 0);
+      const signals = $$('[data-signal]:checked').length;
+      const left = capacity - load;
+      // Ohne freie Zeit gibt es nie "noch Luft", auch ohne Beziehungen.
+      const ratio = capacity ? load / capacity : load ? Infinity : 1;
+      const verdict =
+        ratio > 1 ? t.over
+        : signals >= SIGNALS_WARN ? t.strained
+        : ratio > FULL ? t.full
+        : t.room;
+      const next = left >= EXTRA && signals < SIGNALS_WARN ? t.nextYes : t.nextNo;
+      return { capacity, rels, load, left, ratio, verdict, next };
+    }
+
+    const facts = (c: ReturnType<typeof calc>): [string, string][] => [
+      [t.factFree, num.format(c.capacity)],
+      [t.factPlanned, num.format(c.load)],
+      c.left < 0 ? [t.factOver, num.format(-c.left)] : [t.factLeft, num.format(c.left)],
+    ];
+
+    function render() {
+      $$<HTMLInputElement>('[data-range]').forEach((i) => {
+        $(`[data-out="${i.dataset.range}"]`).textContent = i.value;
+      });
+      const c = calc();
+      doc.replaceChildren();
+      doc.append(el('p', c.verdict.title, 'sat-verdict'), el('p', c.verdict.text, 'tl-muted'));
+
+      const bar = el('div', '', 'sat-bar');
+      const fill = el('div', '', c.ratio > 1 ? 'sat-fill sat-fill-over' : 'sat-fill');
+      fill.style.width = `${Math.min(100, c.ratio * 100)}%`;
+      bar.append(fill);
+      doc.append(bar);
+      if (Number.isFinite(c.ratio)) {
+        doc.append(el('p', t.used.replace('{pct}', pct.format(c.ratio)), 'tl-muted'));
+      }
+
+      const dl = el('dl', '', 'sat-facts');
+      facts(c).forEach(([k, v]) => {
+        const d = el('div');
+        d.append(el('dt', k), el('dd', v));
+        dl.append(d);
+      });
+      doc.append(dl);
+
+      if (c.rels.length) {
+        const ul = el('ul', '', 'sat-list');
+        c.rels.forEach((x) => {
+          const li = el('li');
+          li.append(el('span', x.name), el('span', num.format(x.slots)));
+          ul.append(li);
+        });
+        doc.append(ul);
+      }
+      doc.append(el('h3', t.nextTitle), el('p', c.next, 'tl-muted'));
+    }
+
+    function asText() {
+      const c = calc();
+      return [
+        c.verdict.title,
+        c.verdict.text,
+        '',
+        ...facts(c).map(([k, v]) => `${k}: ${v}`),
+        '',
+        ...c.rels.map((x) => `• ${x.name}: ${num.format(x.slots)}`),
+        '',
+        t.nextTitle,
+        c.next,
+        '',
+        t.ruleNote,
+      ].join('\n');
+    }
+
+    const setReady = wireActions(root, {
+      asText,
+      reset: () => {
+        $$<HTMLInputElement>('[data-range]').forEach((i) => (i.value = i.dataset.default!));
+        $$<HTMLInputElement>('[data-signal]').forEach((i) => (i.checked = false));
+        rows.replaceChildren();
+        addRow();
+        render();
+      },
+    });
+
+    addBtn.addEventListener('click', () => {
+      addRow();
+      rows.lastElementChild?.querySelector<HTMLInputElement>('[data-name]')?.focus();
+      render();
+    });
+    rows.addEventListener('click', (e) => {
+      const btn = (e.target as Element).closest('[data-remove]');
+      if (!btn) return;
+      btn.closest('[data-rel]')!.remove();
+      addBtn.disabled = false;
+      render();
+      addBtn.focus();
+    });
+    root.addEventListener('input', render);
+
+    addRow();
+    setReady(true);
+    render();
+  });
+</script>
+
+<style is:global>
+  .sat-range {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .sat-range output {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .sat-row {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sat-row-head {
+    display: flex;
+    gap: 8px;
+  }
+  .sat-remove {
+    flex: none;
+    width: 46px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .sat-remove:hover {
+    color: var(--text);
+    border-color: var(--purple);
+  }
+  .sat-verdict {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.25;
+    margin-bottom: 6px !important;
+  }
+  .sat-bar {
+    height: 12px;
+    margin: 18px 0 6px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .sat-fill {
+    height: 100%;
+    background: var(--purple);
+    transition: width 0.2s;
+  }
+  .sat-fill-over {
+    background: var(--accent-rose);
+  }
+  .sat-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 18px 0;
+  }
+  .sat-facts dt {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .sat-facts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+  }
+  .sat-list {
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0;
+    font-size: 0.92rem;
+  }
+  .sat-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+  }
+</style>

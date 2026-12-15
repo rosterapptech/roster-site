@@ -13,6 +13,8 @@ Mit mehr Menschen in deinem Leben wächst auch die Verantwortung, alle gut infor
 
 Je mehr Verbindungen du hast, desto mehr Menschen bauen (direkt oder indirekt) auf deine Informationen. Regelmäßige Tests – üblicherweise alle paar Monate, je nach deiner persönlichen Situation und der deiner Partner – sind keine Reaktion auf Misstrauen, sondern einfach guter Standard. Sieh es wie einen Zahnarztbesuch: Man geht nicht hin, weil man einen konkreten Verdacht hat, sondern weil regelmäßige Kontrolle Probleme früh erkennt und allen ein gutes Gefühl gibt.
 
+Ab wann ein Test nach einem Kontakt wirklich verlässlich ist, hängt von der Infektion ab. Der [STI-Test-Rechner](/sti-test-rechner/) nennt dir die passenden Tage und legt sie auf Wunsch diskret in deinen Kalender.
+
 ## Das Gespräch führen, ohne dass es awkward wird
 
 Der Trick ist, das Thema früh und beiläufig einzuführen – nicht als große, verkrampfte Ansprache mitten in einem intimen Moment. Ein einfacher Satz reicht oft: „Ich teste mich alle paar Monate, mein letztes Ergebnis war im [Monat] – wie hältst du das?" Das signalisiert, dass es für dich normal ist, und lädt die andere Person ein, genauso offen zu antworten. Am besten sprichst du Status und Schutzmethoden an, bevor es intim wird, nicht danach. Und: Es ist völlig in Ordnung, danach zu fragen, ohne sich dafür zu entschuldigen. Wer defensiv oder ausweichend reagiert, wenn du danach fragst, gibt dir wichtige Informationen über die Zusammenarbeit, die vor euch liegt.

@@ -62,6 +62,8 @@ Rutinen ser lidt forskellig ud alt efter din konstellation. Har du én relation 
 
 I et større polykul med tre, fire eller flere forbindelser bliver vibe-checken derimod næsten uundværlig. Med så mange mennesker rækker hukommelsen alene ikke længere til at holde styr på, hvem der for nylig har fået hvor meget opmærksomhed – erindring er selektiv, og den højlydte relation vinder næsten altid over den stille. Her hjælper det at gå bevidst hver forbindelse igennem én ad gangen i stedet for at stole på en diffus samlet fornemmelse, og rent faktisk skrive ned, hvilket vejr der hersker hvor lige nu. Netop for dette overblik betaler det sig med et system, der gør vurderingerne synlige i stedet for kun at gemme dem i hovedet.
 
+Vil I bagefter tale om det sammen? [Skabelonen til et check-in](/da/parforholds-check-in-skabelon/) gør jeres tid og emner til en færdig guide med spørgsmål, klar til print eller som tekst.
+
 ## Hvordan Roster hjælper dig med det
 
 Præcis til denne rutine har vi bygget **Vibe-Radar** i **Roster**: du kan registrere en vejrudsigt per forbindelse – fra solskin til radiotavshed – og ser på et øjeblik, hvilken relation der pt. kunne trænge til lidt opmærksomhed.

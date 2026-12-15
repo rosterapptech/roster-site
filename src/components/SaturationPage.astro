@@ -1,0 +1,39 @@
+---
+// Seite des Polysaturation-Rechners; die 7 Sprachseiten uebergeben nur ihre Sprache.
+import ToolPage from './ToolPage.astro';
+import SaturationCalculator from './SaturationCalculator.astro';
+import AppHint from './AppHint.astro';
+import { appStoreUrl } from '../config/appStore';
+import type { Lang } from '../i18n/ui';
+import { HINT_CLOSE } from '../i18n/appHint';
+import { TOOL_COMMON } from '../i18n/toolPage';
+import { CHECKIN_CONTENT } from '../i18n/checkinContent';
+import { SATURATION_CONTENT } from '../i18n/saturationContent';
+import { checkinPath, saturationPath } from '../i18n/toolPaths';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = SATURATION_CONTENT[lang];
+---
+
+<ToolPage
+  {lang}
+  {c}
+  path={saturationPath}
+  campaign="sat"
+  sibling={{ href: checkinPath(lang), title: CHECKIN_CONTENT[lang].h1 }}
+  articleKeys={['polysaturation', 'scheduling-multiple-relationships', 'vibe-check-relationships']}
+>
+  <SaturationCalculator t={c.tool} common={TOOL_COMMON[lang]}>
+    <AppHint
+      slot="after-export"
+      hint={c.hint}
+      button={TOOL_COMMON[lang].ctaButton}
+      close={HINT_CLOSE[lang]}
+      href={appStoreUrl(`sat-${lang}-x`)}
+    />
+  </SaturationCalculator>
+</ToolPage>

@@ -13,6 +13,8 @@ Quanto mais pessoas há na sua vida, maior é a responsabilidade de manter todo 
 
 Quanto mais conexões você tem, mais pessoas dependem, direta ou indiretamente, de que sua informação esteja correta. Fazer testes com regularidade — normalmente a cada poucos meses, dependendo da sua situação pessoal e da dos seus parceiros — não é uma reação à desconfiança, é simplesmente boa prática. Pense nisso como uma consulta ao dentista: você não vai porque algo específico está errado, mas porque os check-ups regulares detectam problemas a tempo e trazem tranquilidade para todo mundo.
 
+A partir de quando um teste é confiável depois de um contato depende da infecção. A [calculadora de janela imunológica de ISTs](/pt/calculadora-janela-imunologica-ist/) mostra as datas certas e, se você quiser, coloca tudo com discrição no seu calendário.
+
 ## Como ter a conversa sem que fique estranho
 
 O truque está em trazer o assunto cedo e de forma natural, não como um grande anúncio tenso no meio de um momento íntimo. Uma frase simples costuma bastar: "Eu faço teste a cada poucos meses, meu último resultado foi em [mês], e você, como está?". Isso mostra que para você é algo normal e convida a outra pessoa a ser igualmente aberta. O ideal é falar sobre status e proteção antes da intimidade, não depois. E é totalmente aceitável perguntar sem se desculpar por isso. Se alguém fica na defensiva ou evasivo quando você pergunta, isso já te dá uma informação valiosa sobre como vai ser trabalhar junto daqui para frente.

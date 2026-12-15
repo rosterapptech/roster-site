@@ -5,6 +5,7 @@ import { rosterPolyPath } from '../i18n/rosterPolyPath';
 import { polyculePath } from '../i18n/polyculePath';
 import { menuPath } from '../i18n/menuPath';
 import { agreementPath } from '../i18n/agreementPath';
+import { checkinPath, saturationPath, stiPath } from '../i18n/toolPaths';
 
 interface Props {
   lang?: Lang;
@@ -40,9 +41,16 @@ const year = new Date().getFullYear();
         <a href={`${base}/appinfo/agb/`}>{tr('footer.app.agb')}</a>
         <a href={`${base}/appinfo/datenschutzrichtlinie/`}>{tr('footer.app.privacy')}</a>
         <a href={rosterPolyPath(lang)}>{tr('footer.rosterpoly')}</a>
+      </nav>
+
+      <nav class="links" aria-label={tr('footer.tools')}>
+        <span class="lbl">{tr('footer.tools')}</span>
         <a href={polyculePath(lang)}>{tr('footer.polycule')}</a>
         <a href={menuPath(lang)}>{tr('footer.menu')}</a>
         <a href={agreementPath(lang)}>{tr('footer.agreement')}</a>
+        <a href={checkinPath(lang)}>{tr('footer.checkin')}</a>
+        <a href={saturationPath(lang)}>{tr('footer.saturation')}</a>
+        <a href={stiPath(lang)}>{tr('footer.sti')}</a>
       </nav>
 
       <nav class="links" aria-label="Sprache / Language">
@@ -72,8 +80,8 @@ const year = new Date().getFullYear();
   }
   .top {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 40px;
+    grid-template-columns: 1.6fr repeat(4, 1fr);
+    gap: 32px;
   }
   .brandrow {
     display: inline-flex;
@@ -122,6 +130,14 @@ const year = new Date().getFullYear();
     border-top: 1px solid var(--border);
     color: var(--text-dim);
     font-size: 0.85rem;
+  }
+  @media (max-width: 960px) {
+    .top {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .brandcol {
+      grid-column: 1 / -1;
+    }
   }
   @media (max-width: 720px) {
     .top {

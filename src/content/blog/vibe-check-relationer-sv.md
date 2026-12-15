@@ -62,6 +62,8 @@ Rutinen ser lite olika ut beroende på din konstellation. Har du en enda relatio
 
 I en större polykyl med tre, fyra eller fler förbindelser blir vibe-checken däremot nästan oumbärlig. Med så många personer räcker minnet ensamt inte längre till för att hålla koll på vem som fått hur mycket uppmärksamhet på sistone – minnet är selektivt, och den högljudda relationen vinner nästan alltid över den tysta. Här hjälper det att medvetet gå igenom varje förbindelse en och en, istället för att förlita sig på en diffus helhetskänsla, och faktiskt skriva ner vilket väder som råder var just nu. Precis för den här överblicken lönar sig ett system som gör bedömningarna synliga istället för att bara hålla dem i huvudet.
 
+Vill ni prata om det tillsammans efteråt? [Mallen för en check-in](/sv/relations-check-in-mall/) gör er tid och era ämnen till en färdig guide med frågor, att skriva ut eller kopiera som text.
+
 ## Hur Roster hjälper dig med detta
 
 Precis för den här rutinen byggde vi **Vibe-Radar** i **Roster**: du kan registrera en väderprognos per förbindelse – från sol till radiotystnad – och ser med en blick vilken relation som kanske behöver lite uppmärksamhet just nu.

@@ -49,6 +49,8 @@ Kollisioner sker på et tidspunkt, selv med et godt system – sygdom, spontane 
 
 Et rent tidsstyringssystem er ikke nok, hvis den underliggende fordeling vedvarende føles uretfærdig. Den, der bemærker, at et forhold strukturelt altid kommer til kort, bør tage det op, før der opstår vrede. Læs mere om det større spørgsmål bag dette i artiklen [Styr flere forhold](/da/blog/styre-flere-forhold/).
 
+Vil du se, om der stadig er plads i din uge, så prøv [polysaturation-beregneren](/da/polysaturation-beregner/): skriv din fritid, tilføj dine forhold, og tjek advarselstegnene. Gratis, og intet forlader din browser.
+
 ## Roster som centralt system
 
 **Roster** er bygget netop til dette problem: en app, der visualiserer dit [polycule](/da/blog/hvad-er-et-polycule/), noterer vigtige aftaler og detaljer for hver forbindelse, og med vibe-radaren viser, hvilket forhold der lige nu har brug for opmærksomhed – før en planlægningskonflikt bliver til en følelsesmæssig konflikt. Alle data forbliver lokale på din enhed, helt uden konto eller cloud-krav.

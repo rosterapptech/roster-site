@@ -17,7 +17,10 @@
 //   map-{lang}          Polycule-Map-Generator
 //   menu-{lang}         Beziehungs-Menue
 //   agree-{lang}        Vereinbarungs-Generator
-//   map-/menu-/agree-{lang}-x   Hinweis direkt nach dem Export im Tool
+//   sti-{lang}          STI-Test-Rechner
+//   sat-{lang}          Polysaturation-Rechner
+//   checkin-{lang}      Check-in-Generator
+//   {tool}-{lang}-x     Hinweis direkt nach dem Export im Tool (map, menu, agree, sti, sat, checkin)
 //   rp-{lang}           Roster-Polyamorie-Landingpage
 //   sb-{lang}           Smart App Banner auf allen anderen Seiten
 

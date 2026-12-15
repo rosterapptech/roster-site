@@ -13,6 +13,8 @@ Med fler människor i ditt liv följer också ett större ansvar att hålla alla
 
 Ju fler kopplingar du har, desto fler människor förlitar sig, direkt eller indirekt, på att din information stämmer. Regelbunden testning – vanligtvis var några månader, beroende på din personliga situation och dina partners – är ingen reaktion på misstro, utan helt enkelt god praxis. Tänk på det som ett tandläkarbesök: du går inte dit för att något specifikt är fel, utan för att regelbundna kontroller fångar upp saker tidigt och ger alla sinnesro.
 
+När ett test är tillförlitligt efter en kontakt beror på infektionen. [STI-testkalkylatorn](/sv/sti-test-kalkylator/) ger dig rätt datum och kan lägga dem diskret i din kalender.
+
 ## Att ta samtalet utan att det blir pinsamt
 
 Tricket är att ta upp ämnet tidigt och avslappnat, inte som ett stort, stelt tillkännagivande mitt i ett intimt ögonblick. En enkel mening räcker ofta: "Jag testar mig var några månader, mitt senaste resultat var i [månad] – hur gör du?" Det signalerar att det är normalt för dig och bjuder in den andra personen att vara lika öppen. Bäst är att prata om status och skydd innan det blir intimt, inte efteråt. Och det är helt okej att fråga utan att be om ursäkt för det. Om någon blir defensiv eller undvikande när du frågar ger det dig viktig information om hur samarbetet framöver kommer att se ut.

@@ -62,6 +62,8 @@ A rotina muda um pouco de acordo com a sua configuração. Se você tem um únic
 
 Num polycule maior, com três, quatro ou mais conexões, o vibe-check se torna quase indispensável. Com tanta gente, a memória sozinha já não basta para acompanhar quem recebeu quanta atenção ultimamente — a lembrança é seletiva, e o relacionamento mais barulhento quase sempre ganha do mais silencioso. Aqui ajuda repassar deliberadamente cada conexão uma por uma, em vez de confiar numa sensação geral difusa, e anotar de verdade que tempo está fazendo em cada uma delas nesse momento. Justamente para ter essa visão de conjunto, vale a pena um sistema que torne as avaliações visíveis, em vez de guardá-las só na cabeça.
 
+Quer conversar sobre isso depois? O [modelo de check-in de relacionamento](/pt/modelo-check-in-relacionamento/) transforma o tempo e os temas de vocês em um roteiro com perguntas, para imprimir ou copiar como texto.
+
 ## Como o Roster te ajuda com isso
 
 Justamente para essa rotina criamos o **Vibe-Radar** no **Roster**: você pode registrar um estado do tempo por conexão — de ensolarado a silêncio de rádio — e vê de relance qual relacionamento pode precisar de um pouco de atenção agora.

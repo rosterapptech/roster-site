@@ -49,6 +49,8 @@ Krockar sker förr eller senare, även med ett bra system – sjukdom, spontana 
 
 Ett rent tidshanteringssystem räcker inte om den underliggande fördelningen ständigt känns orättvis. Den som märker att ett förhållande strukturellt alltid kommer i andra hand bör ta upp det innan agg byggs upp. Läs mer om den större frågan bakom detta i artikeln [Hantera flera relationer](/sv/blog/hantera-flera-relationer/).
 
+Vill du se om din vecka fortfarande har plats kan du prova [polysaturation-kalkylatorn](/sv/polysaturation-kalkylator/): ange din lediga tid, lägg till dina relationer och gå igenom varningssignalerna. Gratis, och inget lämnar din webbläsare.
+
 ## Roster som centralt system
 
 **Roster** är byggt just för det här problemet: en app som visualiserar ditt [polycule](/sv/blog/vad-ar-ett-polycule/), noterar viktiga avtal och detaljer för varje koppling, och med vibe-radarn visar vilket förhållande som just nu behöver uppmärksamhet – innan en schemakonflikt blir en känslomässig konflikt. All data stannar lokalt på din enhet, helt utan konto eller molnkrav.

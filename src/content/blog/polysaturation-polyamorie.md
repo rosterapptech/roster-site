@@ -63,6 +63,8 @@ Polysaturation kündigt sich selten mit einem klaren Moment an. Meist schleicht 
 
 Einzelne dieser Punkte kennt jeder in stressigen Wochen. Wenn aber mehrere davon über Wochen anhalten, bist du vermutlich nicht nur müde, sondern saturiert.
 
+Ob deine Woche rechnerisch noch Platz hat, zeigt dir der [Polysaturation-Rechner](/polysaturation-rechner/): freie Zeit eintragen, Beziehungen dazu, Warnsignale abgleichen. Kostenlos, und nichts davon verlässt deinen Browser.
+
 ## Saturation oder Vermeidung?
 
 Eine ehrliche Frage gehört dazu: Ist deine Kapazität wirklich erschöpft, oder benutzt du „polysaturiert" als bequemen Ausweg?

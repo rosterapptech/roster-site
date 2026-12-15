@@ -107,6 +107,8 @@ Du musst nicht alle stellen. Such dir pro Gespräch zwei bis vier aus.
 14. Was gibt dir Sicherheit in dieser Beziehung?
 15. Was wünschst du dir für uns in den nächsten Monaten?
 
+Wenn du nicht selbst aussuchen willst, stellt dir der [Check-in-Generator](/beziehungs-check-in-generator/) aus Zeit und Themen einen fertigen Leitfaden mit Fragen zusammen, zum Ausdrucken oder als Text.
+
 ## Ein Check-in mit dir selbst
 
 Der wichtigste Check-in ist oft der, den du ohne Partner machst. Bevor du in ein Gespräch gehst, lohnt sich eine kurze Bestandsaufnahme:

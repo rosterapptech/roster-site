@@ -49,6 +49,8 @@ Colisões acontecem mais cedo ou mais tarde, mesmo com um bom sistema: doenças,
 
 Um sistema puramente de gestão de tempo não basta se a divisão de fundo parece injusta de forma persistente. Se você percebe que um relacionamento sempre sai perdendo de forma estrutural, é melhor conversar sobre isso antes que o ressentimento se acumule. Mais sobre essa questão de fundo no artigo [Gerenciar vários relacionamentos](/pt/blog/gerenciar-varios-relacionamentos/).
 
+Para ver se ainda cabe algo na sua semana, experimente a [calculadora de polissaturação](/pt/calculadora-polissaturacao/): informe seu tempo livre, adicione seus relacionamentos e confira os sinais de alerta. É grátis, e nada sai do seu navegador.
+
 ## Roster como sistema central
 
 O **Roster** foi pensado exatamente para esse problema: um app que visualiza o seu [polycule](/pt/blog/o-que-e-um-polycule/), registra os encontros e detalhes principais de cada conexão, e usa o radar de clima para mostrar qual relacionamento precisa de atenção agora, antes que um conflito de agenda vire um conflito emocional. Todos os dados ficam locais no seu aparelho, sem necessidade de conta nem nuvem.

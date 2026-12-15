@@ -74,3 +74,11 @@ export function agreementBreadcrumb(lang: Lang, name: string, site: URL) {
     { name, path: withSlash(agreementPath(lang)) },
   ]);
 }
+
+/** BreadcrumbList-Node fuer Seiten direkt unter der Startseite (Tools). */
+export function pageBreadcrumb(lang: Lang, name: string, path: string, site: URL) {
+  return list(site, [
+    { name: 'Roster', path: homeUrl(lang) },
+    { name, path: withSlash(path) },
+  ]);
+}

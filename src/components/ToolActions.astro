@@ -1,0 +1,22 @@
+---
+// Knopfreihe ueber dem Ergebnis: Drucken, Kopieren, Neu anfangen. Die Logik
+// steckt in scripts/toolActions.ts; weitere Knoepfe kommen ueber den Slot.
+import type { ToolCommon } from '../i18n/toolPage';
+
+interface Props {
+  title: string;
+  common: ToolCommon;
+}
+
+const { title, common } = Astro.props;
+---
+
+<div class="tl-bar">
+  <h2>{title}</h2>
+  <div class="tl-actions">
+    <slot />
+    <button type="button" class="tl-btn" data-print disabled>{common.print}</button>
+    <button type="button" class="tl-btn" data-copy data-copied={common.copied} disabled>{common.copy}</button>
+    <button type="button" class="tl-btn" data-reset>{common.reset}</button>
+  </div>
+</div>

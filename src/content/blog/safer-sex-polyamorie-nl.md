@@ -13,6 +13,8 @@ Met meer mensen in je leven komt ook meer verantwoordelijkheid om iedereen goed 
 
 Hoe meer verbindingen je hebt, hoe meer mensen direct of indirect vertrouwen op de juistheid van jouw informatie. Regelmatig testen – gebruikelijk elke paar maanden, afhankelijk van jouw persoonlijke situatie en die van je partners – is geen reactie op wantrouwen, maar gewoon goede gewoonte. Zie het als een tandartsbezoek: je gaat niet omdat er iets specifieks mis is, maar omdat regelmatige controle problemen vroeg opspoort en iedereen gemoedsrust geeft.
 
+Vanaf wanneer een test na een contact echt betrouwbaar is, verschilt per soa. De [soa-test calculator](/nl/soa-test-calculator/) geeft je de juiste data en zet ze als je wilt discreet in je agenda.
+
 ## Het gesprek voeren zonder dat het awkward wordt
 
 De truc is het onderwerp vroeg en losjes aan te snijden, niet als een grote, stijve aankondiging midden in een intiem moment. Een simpele zin volstaat vaak: "Ik test me elke paar maanden, mijn laatste resultaat was in [maand] – hoe ga jij daarmee om?" Dat laat zien dat het voor jou normaal is en nodigt de ander uit om net zo open te zijn. Bespreek status en bescherming het liefst vóórdat het intiem wordt, niet erna. En het is volkomen prima om ernaar te vragen zonder je daarvoor te verontschuldigen. Wie defensief of ontwijkend reageert als je ernaar vraagt, geeft je waardevolle informatie over hoe de samenwerking eruit gaat zien.

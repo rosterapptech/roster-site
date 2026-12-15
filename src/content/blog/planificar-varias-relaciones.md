@@ -49,6 +49,8 @@ Los choques ocurren tarde o temprano, incluso con un buen sistema: enfermedades,
 
 Un sistema puramente de gestión del tiempo no basta si el reparto de fondo se siente injusto de forma persistente. Si notas que una relación siempre sale perdiendo de forma estructural, es mejor hablarlo antes de que se acumule el resentimiento. Más sobre la cuestión de fondo en el artículo [Gestionar varias relaciones](/es/blog/gestionar-varias-relaciones/).
 
+Para ver si en tu semana todavía queda hueco, prueba la [calculadora de polisaturación](/es/calculadora-polisaturacion/): indica tu tiempo libre, añade tus relaciones y revisa las señales de aviso. Es gratis y nada sale de tu navegador.
+
 ## Roster como sistema central
 
 **Roster** está pensado exactamente para este problema: una app que visualiza tu [polycule](/es/blog/que-es-un-polycule/), registra las citas y detalles clave de cada conexión, y usa el radar de ambiente para mostrar qué relación necesita atención ahora mismo, antes de que un conflicto de horarios se convierta en un conflicto emocional. Todos los datos permanecen locales en tu dispositivo, sin necesidad de cuenta ni nube.

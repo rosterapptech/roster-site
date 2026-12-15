@@ -1,0 +1,72 @@
+---
+// Seite des STI-Test-Rechners; die 7 Sprachseiten uebergeben nur ihre Sprache.
+import ToolPage from './ToolPage.astro';
+import StiPlanner from './StiPlanner.astro';
+import AppHint from './AppHint.astro';
+import { appStoreUrl } from '../config/appStore';
+import type { Lang } from '../i18n/ui';
+import { HINT_CLOSE } from '../i18n/appHint';
+import { TOOL_COMMON } from '../i18n/toolPage';
+import { STI_CONTENT, STI_SOURCES } from '../i18n/stiContent';
+import { stiPath } from '../i18n/toolPaths';
+import { AGREEMENT_CONTENT } from '../i18n/agreementContent';
+import { agreementPath } from '../i18n/agreementPath';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = STI_CONTENT[lang];
+---
+
+<ToolPage
+  {lang}
+  {c}
+  path={stiPath}
+  campaign="sti"
+  category="HealthApplication"
+  sibling={{ href: agreementPath(lang), title: AGREEMENT_CONTENT[lang].h1 }}
+  articleKeys={['safer-sex-polyamory', 'sti-tracking-poly-wellness']}
+>
+  <StiPlanner t={c.tool} common={TOOL_COMMON[lang]}>
+    <AppHint
+      slot="after-export"
+      hint={c.hint}
+      button={TOOL_COMMON[lang].ctaButton}
+      close={HINT_CLOSE[lang]}
+      href={appStoreUrl(`sti-${lang}-x`)}
+    />
+  </StiPlanner>
+
+  <section slot="after-why" class="sources tl-noprint">
+    <div class="container">
+      <h2>{c.sourcesTitle}</h2>
+      <p>{c.sourcesText}</p>
+      <ul>
+        {STI_SOURCES.map((s) => (
+          <li><a href={s.href} rel="noopener" target="_blank">{s.name}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</ToolPage>
+
+<style>
+  .sources {
+    padding-top: 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+  .sources h2 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
+  .sources p {
+    max-width: 620px;
+  }
+  .sources ul {
+    margin: 12px 0 0;
+    padding-left: 20px;
+  }
+</style>

@@ -107,6 +107,8 @@ You do not have to ask them all. Pick two to four per conversation.
 14. What gives you security in this relationship?
 15. What do you wish for us over the coming months?
 
+If you’d rather not pick them yourself, the [relationship check-in template](/en/relationship-check-in-template/) turns your time and topics into a ready-made guide with questions, to print or copy as text.
+
 ## A check-in with yourself
 
 The most important check-in is often the one you do without a partner. Before going into a conversation, a quick inventory is worth it:

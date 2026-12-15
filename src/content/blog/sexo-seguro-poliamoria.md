@@ -13,6 +13,8 @@ Cuantas más personas hay en tu vida, mayor es la responsabilidad de mantener a 
 
 Cuantas más conexiones tienes, más personas dependen, directa o indirectamente, de que tu información sea correcta. Hacerse pruebas con regularidad —habitualmente cada pocos meses, según tu situación personal y la de tus parejas— no es una reacción a la desconfianza, sino simplemente buena práctica. Piénsalo como una revisión dental: no vas porque algo concreto vaya mal, sino porque los controles regulares detectan problemas a tiempo y dan tranquilidad a todos.
 
+Cuándo es realmente fiable una prueba después de un contacto depende de la infección. La [calculadora del periodo ventana de ITS](/es/calculadora-periodo-ventana-its/) te da las fechas adecuadas y, si quieres, las guarda con discreción en tu calendario.
+
 ## Cómo tener la conversación sin que resulte incómodo
 
 El truco está en sacar el tema pronto y de forma natural, no como un gran anuncio tenso en medio de un momento íntimo. Una frase sencilla suele bastar: "Me hago pruebas cada pocos meses, mi último resultado fue en [mes], ¿tú cómo lo llevas?". Eso indica que para ti es algo normal e invita a la otra persona a ser igual de abierta. Lo ideal es hablar del estado y la protección antes de la intimidad, no después. Y es totalmente aceptable preguntarlo sin disculparte por hacerlo. Si alguien se pone a la defensiva o evasivo cuando preguntas, eso te da información valiosa sobre cómo será trabajar juntos de aquí en adelante.

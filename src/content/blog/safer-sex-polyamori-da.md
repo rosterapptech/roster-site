@@ -13,6 +13,8 @@ Med flere mennesker i dit liv følger også et større ansvar for at holde alle 
 
 Jo flere forbindelser du har, jo flere mennesker læner sig, direkte eller indirekte, op ad at din information er korrekt. Regelmæssig testning – typisk hver få måneder, afhængigt af din personlige situation og dine partneres – er ikke en reaktion på mistillid, men bare god praksis. Tænk på det som et tandlægebesøg: du går ikke, fordi noget specifikt er galt, men fordi regelmæssig kontrol fanger ting tidligt og giver alle ro i sindet.
 
+Hvornår en test er pålidelig efter en kontakt, afhænger af infektionen. [Testberegneren for kønssygdomme](/da/koenssygdom-test-beregner/) giver dig de rigtige datoer og kan lægge dem diskret i din kalender.
+
 ## Sådan tager du samtalen uden at det bliver akavet
 
 Tricket er at bringe emnet op tidligt og afslappet, ikke som en stor, stiv meddelelse midt i et intimt øjeblik. En simpel sætning er ofte nok: "Jeg tester mig hver få måneder, mit sidste resultat var i [måned] – hvordan gør du?" Det signalerer, at det er normalt for dig, og inviterer den anden person til at være lige så åben. Bedst er det at tale om status og beskyttelse, før det bliver intimt, ikke bagefter. Og det er helt fint at spørge uden at undskylde for det. Hvis nogen bliver defensiv eller undvigende, når du spørger, giver det dig vigtig information om, hvordan samarbejdet fremover kommer til at se ud.

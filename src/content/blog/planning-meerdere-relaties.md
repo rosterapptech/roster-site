@@ -49,6 +49,8 @@ Botsingen gebeuren ondanks een goed systeem uiteindelijk toch – ziekte, sponta
 
 Een puur tijdmanagementsysteem is niet genoeg als de onderliggende verdeling structureel oneerlijk aanvoelt. Wie merkt dat een relatie structureel altijd tekortkomt, moet dat bespreken voordat er wrok ontstaat. Meer over het grotere vraagstuk erachter in het artikel [Meerdere relaties managen](/nl/blog/meerdere-relaties-managen/).
 
+Of er in jouw week nog ruimte is, zie je met de [polysaturatie-calculator](/nl/polysaturatie-calculator/): vul je vrije tijd in, voeg je relaties toe en check de signalen. Gratis, en niets verlaat je browser.
+
 ## Roster als centraal systeem
 
 **Roster** is precies voor dit probleem gebouwd: een app die je [polycule](/nl/blog/wat-is-een-polycule/) visualiseert, belangrijke afspraken en details bij elke connectie vastlegt en met de vibe-radar laat zien welke relatie nu aandacht nodig heeft – voordat een planningsconflict een emotioneel conflict wordt. Alle data blijft daarbij lokaal op je apparaat, zonder account of cloud-verplichting.

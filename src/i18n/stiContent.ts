@@ -1,0 +1,523 @@
+import type { Lang } from './ui';
+import type { ToolPageContent } from './toolPage';
+
+/**
+ * Texte des STI-Test-Rechners, alle 7 Sprachen. Medizinische Angaben geprueft
+ * im Dezember 2026 anhand von STI_SOURCES; die Fristen selbst stehen mit
+ * Begruendung in components/StiPlanner.astro.
+ */
+export interface StiStrings {
+  contactTitle: string;
+  contactHelp: string;
+  contactLabel: string;
+  routineTitle: string;
+  routineHelp: string;
+  lastLabel: string;
+  rhythmLabel: string;
+  /** 3, 6, 12 Monate */
+  rhythmOptions: [string, string, string];
+  neutralLabel: string;
+  neutralTitle: string;
+  resultTitle: string;
+  empty: string;
+  invalid: string;
+  calendar: string;
+  /** "{date}" wird ersetzt: kuenftig, bereits erreicht, Routinetest ueberfaellig */
+  from: string;
+  since: string;
+  overdue: string;
+  pepTitle: string;
+  pepText: string;
+  /** nach 14, 45, 90 Tagen; cal = Titel im Kalender, wenn nicht neutral */
+  windows: [StiStep, StiStep, StiStep];
+  routine: StiStep;
+  until: string;
+  symptomsTitle: string;
+  symptomsText: string;
+  disclaimer: string;
+}
+interface StiStep {
+  title: string;
+  text: string;
+  cal: string;
+}
+
+export interface StiContent extends ToolPageContent {
+  tool: StiStrings;
+  sourcesTitle: string;
+  sourcesText: string;
+}
+
+export const STI_SOURCES = [
+  { name: 'RKI-Ratgeber: HIV/AIDS', href: 'https://www.rki.de/DE/Aktuelles/Publikationen/RKI-Ratgeber/Ratgeber/Ratgeber_HIV_AIDS.html' },
+  { name: 'RKI-Ratgeber: Syphilis', href: 'https://www.rki.de/DE/Aktuelles/Publikationen/RKI-Ratgeber/Ratgeber/Ratgeber_Syphilis.html' },
+  { name: 'CDC: Getting Tested for HIV', href: 'https://www.cdc.gov/hiv/testing/index.html' },
+  { name: 'CDC: PEP', href: 'https://www.cdc.gov/hiv/prevention/pep.html' },
+  { name: 'CDC: Getting Tested for STIs', href: 'https://www.cdc.gov/sti/testing/index.html' },
+  { name: 'CDC: STI follow-up testing', href: 'https://www.cdc.gov/std/treatment-guidelines/sexual-assault-adults.htm' },
+  { name: 'SH:24: When should I test for STIs?', href: 'https://sh24.org.uk/help-centre/when-should-I-test-for-STIs' },
+];
+
+export const STI_CONTENT: Record<Lang, StiContent> = {
+  de: {
+    title: 'STI-Test-Rechner: Ab wann ist ein Test sicher? | Roster',
+    description: 'Ab wann sind Tests auf HIV, Syphilis, Chlamydien und Tripper verlässlich? Datum eingeben, Testtermine sehen, diskret in den Kalender. Kostenlos.',
+    breadcrumb: 'STI-Test-Rechner',
+    h1: 'Wann sollte ich mich auf STI testen lassen?',
+    lede: 'Zu früh getestet heißt: falsche Sicherheit. Gib ein Datum ein und sieh, ab wann Tests auf HIV, Syphilis, Chlamydien und Tripper verlässlich sind.',
+    tool: {
+      contactTitle: 'Nach einem Kontakt',
+      contactHelp: 'Neuer Kontakt, gerissenes Kondom oder eine Nacht, bei der du unsicher bist.',
+      contactLabel: 'Wann war das?',
+      routineTitle: 'Routinetest',
+      routineHelp: 'Für alle, die sich ohne besonderen Anlass regelmäßig testen lassen.',
+      lastLabel: 'Letzter Test',
+      rhythmLabel: 'Dein Rhythmus',
+      rhythmOptions: ['Alle 3 Monate', 'Alle 6 Monate', 'Einmal im Jahr'],
+      neutralLabel: 'Neutraler Titel im Kalender („Termin“ statt „STI-Test“)',
+      neutralTitle: 'Termin',
+      resultTitle: 'Deine Testtermine',
+      empty: 'Gib ein Datum ein, dann erscheinen hier deine Termine.',
+      invalid: 'Bitte gib ein gültiges Datum ein, das nicht in der Zukunft liegt.',
+      calendar: 'In den Kalender',
+      from: 'Ab {date}',
+      since: 'Möglich seit {date}',
+      overdue: 'War fällig am {date}',
+      pepTitle: 'HIV-Risiko in den letzten 72 Stunden?',
+      pepText: 'Dann warte nicht auf einen Test. Eine PEP kann eine HIV-Infektion noch verhindern, muss aber so früh wie möglich beginnen, spätestens nach 72 Stunden. Geh jetzt in eine Notaufnahme oder HIV-Schwerpunktpraxis.',
+      windows: [
+        { title: 'Chlamydien und Tripper (Gonorrhö)', text: 'Urintest oder Abstrich. Hattest du Oral- oder Analsex, frag auch nach Abstrichen aus Rachen und Enddarm.', cal: 'STI-Test: Chlamydien, Tripper' },
+        { title: 'HIV-Labortest und erster Syphilis-Test', text: 'Blutabnahme. Ein negativer HIV-Labortest (Antigen-Antikörper-Test) ist jetzt verlässlich. Bei Syphilis ist ein negatives Ergebnis noch nicht endgültig.', cal: 'STI-Test: HIV (Labor), Syphilis' },
+        { title: 'Syphilis-Abschluss, HIV-Schnelltest oder -Selbsttest', text: 'Erst jetzt lässt sich Syphilis mit einem negativen Ergebnis sicher ausschließen. Auch HIV-Schnelltests und Selbsttests sind erst ab jetzt verlässlich.', cal: 'STI-Test: Syphilis, HIV-Schnelltest' },
+      ],
+      routine: { title: 'Nächster Routinetest', text: 'Zusätzlich lohnt sich ein Test vor jeder Absprache, auf Kondome zu verzichten.', cal: 'STI-Test: Routine' },
+      until: 'Bis die Ergebnisse da sind: Kondome und Lecktücher schützen dich und alle anderen in deinem Netzwerk.',
+      symptomsTitle: 'Symptome oder ein positives Ergebnis bei einem Partner?',
+      symptomsText: 'Dann warte diese Termine nicht ab, sondern geh gleich in eine Praxis oder Beratungsstelle.',
+      disclaimer: 'Orientierung auf Basis offizieller Empfehlungen, kein Ersatz für ärztlichen Rat. Mit PrEP oder nach einer PEP gelten andere Abläufe. Besprich sie mit deiner Praxis.',
+    },
+    stepsTitle: 'So funktioniert der Rechner',
+    steps: [
+      { title: 'Datum eingeben', text: 'Tag des Kontakts, letzter Routinetest oder beides.' },
+      { title: 'Termine ablesen', text: 'Du siehst, ab wann welcher Test verlässlich ist und was jetzt schon möglich ist.' },
+      { title: 'Diskret eintragen', text: 'Lade die Termine als Kalenderdatei herunter, auf Wunsch nur als „Termin“.' },
+      { title: 'Praxis wählen', text: 'Gesundheitsämter und Checkpoints testen oft anonym und günstig oder kostenlos.' },
+    ],
+    whyTitle: 'Warum der Zeitpunkt zählt',
+    whyIntro: 'Nach einer Ansteckung dauert es, bis ein Test sie erkennt. Diese Spanne heißt diagnostisches Fenster und ist je nach Infektion und Testart verschieden.',
+    why: [
+      { name: 'Nach 2 Wochen', text: 'Chlamydien und Tripper werden direkt nachgewiesen, deshalb geht es hier am schnellsten.' },
+      { name: 'Nach gut 6 Wochen', text: 'Der HIV-Labortest sucht nach Antikörpern und Virusbestandteilen und ist nach 45 Tagen verlässlich. Für Syphilis ist es ein guter erster Zeitpunkt.' },
+      { name: 'Nach 3 Monaten', text: 'Schnell- und Selbsttests auf HIV brauchen länger. Auch Syphilis gilt jetzt bei negativem Ergebnis als ausgeschlossen.' },
+    ],
+    faq: [
+      { q: 'Ab wann ist ein HIV-Test sicher?', a: 'Ein Labortest mit Blut aus der Vene (Antigen-Antikörper-Test) ist laut RKI in der Regel nach spätestens sechs Wochen sicher, die US-Behörde CDC nennt bis zu 45 Tage. Schnelltests und Selbsttests brauchen bis zu 90 Tage.' },
+      { q: 'Wie oft sollte ich mich bei mehreren Partnern testen lassen?', a: 'Der britische Testdienst SH:24 empfiehlt alle drei Monate, wenn du regelmäßig wechselnde Partner hast, sonst einmal im Jahr. Den passenden Abstand für dich klärst du am besten mit einer Praxis.' },
+      { q: 'Was ist, wenn ich zwischendurch wieder Kontakte hatte?', a: 'Dann beginnt das Fenster für den neuen Kontakt von vorn. Wer regelmäßig neue Kontakte hat, fährt mit einem festen Rhythmus meist besser als mit einzelnen Stichtagen.' },
+      { q: 'Was ist eine PEP?', a: 'Eine Post-Expositions-Prophylaxe: HIV-Medikamente, die etwa vier Wochen lang eingenommen werden und eine Infektion nach einem Risiko verhindern können. Sie muss so früh wie möglich beginnen, spätestens nach 72 Stunden.' },
+      { q: 'Reicht ein Test für alles?', a: 'Nein. „Einmal alles“ gibt es nicht als festen Test. Frag konkret nach HIV, Syphilis, Chlamydien und Tripper und sag, welche Art Sex du hattest, damit an den richtigen Stellen getestet wird.' },
+      { q: 'Werden meine Angaben gespeichert?', a: 'Nein. Die Berechnung läuft nur in deinem Browser. Es gibt keinen Server, keine Cookies und keine Auswertung. Auch die Kalenderdatei entsteht direkt auf deinem Gerät.' },
+    ],
+    sourcesTitle: 'Quellen',
+    sourcesText: 'Fristen geprüft im Dezember 2026. Wo Quellen voneinander abweichen, rechnet das Tool mit dem späteren Termin. In deinem Land können andere Empfehlungen gelten.',
+    ctaTitle: 'Testtermine für jede Verbindung im Blick',
+    ctaText: 'In Roster hältst du STI-Tests pro Verbindung fest und wirst an die nächste Kontrolle erinnert. Alles lokal auf deinem iPhone, ohne Konto.',
+    hint: { title: 'Deine Termine stehen.', text: 'Roster erinnert dich an die nächste Kontrolle und hält Tests pro Verbindung fest, lokal auf deinem iPhone.' },
+  },
+
+  en: {
+    title: 'STI Window Period Calculator: When to Test | Roster',
+    description: 'When are HIV, syphilis, chlamydia and gonorrhea tests accurate? Enter a date, get your testing dates and add them to your calendar discreetly. Free.',
+    breadcrumb: 'STI window period calculator',
+    h1: 'STI Window Period Calculator',
+    lede: 'Testing too early can give you false reassurance. Enter a date to see when tests for HIV, syphilis, chlamydia and gonorrhea become reliable.',
+    tool: {
+      contactTitle: 'After a contact',
+      contactHelp: 'A new partner, a broken condom or a night you’re not sure about.',
+      contactLabel: 'When was it?',
+      routineTitle: 'Routine testing',
+      routineHelp: 'If you get tested regularly, without any particular reason.',
+      lastLabel: 'Last test',
+      rhythmLabel: 'Your rhythm',
+      rhythmOptions: ['Every 3 months', 'Every 6 months', 'Once a year'],
+      neutralLabel: 'Neutral calendar title (“Appointment” instead of “STI test”)',
+      neutralTitle: 'Appointment',
+      resultTitle: 'Your testing dates',
+      empty: 'Enter a date and your testing dates will appear here.',
+      invalid: 'Please enter a valid date that isn’t in the future.',
+      calendar: 'Add to calendar',
+      from: 'From {date}',
+      since: 'Possible since {date}',
+      overdue: 'Was due on {date}',
+      pepTitle: 'Possible HIV exposure in the last 72 hours?',
+      pepText: 'Don’t wait for a test. PEP can still prevent an HIV infection, but it has to start as soon as possible and no later than 72 hours after exposure. Go to an emergency room, urgent care or sexual health clinic now.',
+      windows: [
+        { title: 'Chlamydia and gonorrhea', text: 'Urine test or swab. If you had oral or anal sex, ask about throat and rectal swabs too.', cal: 'STI test: chlamydia, gonorrhea' },
+        { title: 'HIV lab test and first syphilis test', text: 'Blood draw. A negative HIV lab test (antigen/antibody) is reliable now. For syphilis, a negative result isn’t final yet.', cal: 'STI test: HIV (lab), syphilis' },
+        { title: 'Final syphilis test, rapid or self-test for HIV', text: 'Only now can a negative result reliably rule out syphilis. Rapid tests and self-tests for HIV are also only reliable from here on.', cal: 'STI test: syphilis, HIV rapid test' },
+      ],
+      routine: { title: 'Next routine test', text: 'It’s also worth testing before you agree with anyone to stop using condoms.', cal: 'STI test: routine' },
+      until: 'Until your results are in, condoms and dental dams protect you and everyone else in your network.',
+      symptomsTitle: 'Symptoms, or a partner who tested positive?',
+      symptomsText: 'Don’t wait for these dates. See a doctor or a sexual health clinic right away.',
+      disclaimer: 'Guidance based on official recommendations, not a substitute for medical advice. Different schedules apply if you take PrEP or have taken PEP. Talk to your clinic about them.',
+    },
+    stepsTitle: 'How the calculator works',
+    steps: [
+      { title: 'Enter a date', text: 'The day of the contact, your last routine test, or both.' },
+      { title: 'Read your dates', text: 'See when each test becomes reliable and what you can already do today.' },
+      { title: 'Save them discreetly', text: 'Download the dates as a calendar file, labelled just “Appointment” if you like.' },
+      { title: 'Find a clinic', text: 'Sexual health clinics and health departments often test for free or at low cost.' },
+    ],
+    whyTitle: 'Why timing matters',
+    whyIntro: 'After an infection it takes a while until a test can pick it up. That gap is called the window period, and it depends on the infection and the type of test.',
+    why: [
+      { name: 'After 2 weeks', text: 'Chlamydia and gonorrhea tests look for the bacteria themselves, so they work soonest.' },
+      { name: 'After 45 days', text: 'The HIV lab test looks for antibodies and parts of the virus and is reliable by now. It’s also a good time for a first syphilis test.' },
+      { name: 'After 3 months', text: 'Rapid tests and self-tests for HIV take longer. A negative syphilis test is now considered conclusive as well.' },
+    ],
+    faq: [
+      { q: 'How long after exposure is an HIV test accurate?', a: 'According to the CDC, a lab test using blood from a vein (antigen/antibody) can detect HIV 18 to 45 days after exposure. Rapid finger-stick tests and most self-tests can take up to 90 days.' },
+      { q: 'How often should I get tested if I have multiple partners?', a: 'The UK testing service SH:24 recommends every three months if you regularly have sex with different people, and once a year otherwise. The CDC recommends an HIV test at least once a year if you’ve had more than one partner since your last one. Your clinic can help you find the right interval.' },
+      { q: 'What if I’ve had other contacts in the meantime?', a: 'The window starts again for each new contact. If you see new people regularly, a fixed testing rhythm usually works better than single dates.' },
+      { q: 'What is PEP?', a: 'Post-exposure prophylaxis: HIV medicine taken for 28 days that can prevent an infection after a possible exposure. It has to start as soon as possible and within 72 hours.' },
+      { q: 'Does one test cover everything?', a: 'No, there’s no single test for everything. Ask specifically for HIV, syphilis, chlamydia and gonorrhea, and say what kind of sex you had so the right places get tested.' },
+      { q: 'Do you store what I enter?', a: 'No. The calculation runs only in your browser, with no server, no cookies and no analytics on what you enter. The calendar file is created on your device too.' },
+    ],
+    sourcesTitle: 'Sources',
+    sourcesText: 'Window periods checked in December 2026. Where sources differ, the tool uses the later date. Recommendations in your country may be different.',
+    ctaTitle: 'Keep track of testing for every connection',
+    ctaText: 'Roster lets you log STI tests per connection and reminds you when the next one is due. All stored locally on your iPhone, no account needed.',
+    hint: { title: 'Your dates are set.', text: 'Roster reminds you of the next check and keeps track of tests per connection, stored locally on your iPhone.' },
+  },
+
+  nl: {
+    title: 'Soa-test calculator: wanneer kun je testen? | Roster',
+    description: 'Wanneer is een test op hiv, syfilis, chlamydia of gonorroe betrouwbaar? Vul een datum in, zie je testdata en zet ze discreet in je agenda. Gratis.',
+    breadcrumb: 'Soa-test calculator',
+    h1: 'Wanneer kun je een soa-test doen?',
+    lede: 'Te vroeg testen geeft schijnzekerheid. Vul een datum in en zie vanaf wanneer tests op hiv, syfilis, chlamydia en gonorroe betrouwbaar zijn.',
+    tool: {
+      contactTitle: 'Na een contact',
+      contactHelp: 'Een nieuw contact, een gescheurd condoom of een nacht waar je over twijfelt.',
+      contactLabel: 'Wanneer was dat?',
+      routineTitle: 'Routinetest',
+      routineHelp: 'Als je je regelmatig laat testen, zonder speciale aanleiding.',
+      lastLabel: 'Laatste test',
+      rhythmLabel: 'Jouw ritme',
+      rhythmOptions: ['Elke 3 maanden', 'Elke 6 maanden', 'Eén keer per jaar'],
+      neutralLabel: 'Neutrale titel in de agenda (‘Afspraak’ in plaats van ‘Soa-test’)',
+      neutralTitle: 'Afspraak',
+      resultTitle: 'Jouw testdata',
+      empty: 'Vul een datum in, dan verschijnen hier je testdata.',
+      invalid: 'Vul een geldige datum in die niet in de toekomst ligt.',
+      calendar: 'In je agenda',
+      from: 'Vanaf {date}',
+      since: 'Mogelijk sinds {date}',
+      overdue: 'Was nodig op {date}',
+      pepTitle: 'Hiv-risico in de afgelopen 72 uur?',
+      pepText: 'Wacht dan niet op een test. PEP kan een hiv-infectie nog voorkomen, maar moet zo snel mogelijk beginnen, uiterlijk binnen 72 uur. Bel nu de GGD, de huisartsenpost of de spoedeisende hulp.',
+      windows: [
+        { title: 'Chlamydia en gonorroe', text: 'Urinetest of uitstrijkje. Had je orale of anale seks, vraag dan ook naar een test van keel en anus.', cal: 'Soa-test: chlamydia, gonorroe' },
+        { title: 'Hiv-labtest en eerste syfilistest', text: 'Bloedafname. Een negatieve hiv-labtest (antigeen-antistoftest) is nu betrouwbaar. Bij syfilis is een negatieve uitslag nog niet definitief.', cal: 'Soa-test: hiv (lab), syfilis' },
+        { title: 'Laatste syfilistest, hiv-sneltest of -zelftest', text: 'Pas nu sluit een negatieve uitslag syfilis betrouwbaar uit. Ook sneltests en zelftests op hiv zijn pas vanaf nu betrouwbaar.', cal: 'Soa-test: syfilis, hiv-sneltest' },
+      ],
+      routine: { title: 'Volgende routinetest', text: 'Test je ook voordat je met iemand afspreekt om condooms weg te laten.', cal: 'Soa-test: routine' },
+      until: 'Tot de uitslagen er zijn, beschermen condooms en beflapjes jou en iedereen in je netwerk.',
+      symptomsTitle: 'Klachten, of een partner met een positieve uitslag?',
+      symptomsText: 'Wacht dan niet op deze data, maar ga meteen naar je huisarts of de GGD.',
+      disclaimer: 'Richtlijn op basis van officiële aanbevelingen, geen vervanging van medisch advies. Met PrEP of na PEP gelden andere schema’s. Bespreek die met je arts.',
+    },
+    stepsTitle: 'Zo werkt de calculator',
+    steps: [
+      { title: 'Datum invullen', text: 'De dag van het contact, je laatste routinetest of allebei.' },
+      { title: 'Data aflezen', text: 'Je ziet vanaf wanneer elke test betrouwbaar is en wat nu al kan.' },
+      { title: 'Discreet bewaren', text: 'Download de data als agendabestand, als je wilt alleen als ‘Afspraak’.' },
+      { title: 'Testplek kiezen', text: 'Je kunt terecht bij je huisarts en vaak ook bij de GGD.' },
+    ],
+    whyTitle: 'Waarom timing telt',
+    whyIntro: 'Na een besmetting duurt het even voordat een test die kan zien. Die periode heet de windowfase en verschilt per soa en per soort test.',
+    why: [
+      { name: 'Na 2 weken', text: 'Tests op chlamydia en gonorroe zoeken de bacterie zelf en werken daarom het snelst.' },
+      { name: 'Na ruim 6 weken', text: 'De hiv-labtest zoekt antistoffen en deeltjes van het virus en is na 45 dagen betrouwbaar. Voor syfilis is dit een goed eerste moment.' },
+      { name: 'Na 3 maanden', text: 'Sneltests en zelftests op hiv hebben meer tijd nodig. Ook syfilis is nu bij een negatieve uitslag uitgesloten.' },
+    ],
+    faq: [
+      { q: 'Wanneer is een hiv-test betrouwbaar?', a: 'Een labtest met bloed uit een ader (antigeen-antistoftest) toont hiv volgens de Amerikaanse CDC aan binnen 18 tot 45 dagen. Het Duitse RKI noemt maximaal zes weken. Sneltests en zelftests kunnen tot 90 dagen nodig hebben.' },
+      { q: 'Hoe vaak moet ik me laten testen bij meerdere partners?', a: 'De Britse testdienst SH:24 adviseert elke drie maanden als je regelmatig seks hebt met verschillende mensen, en anders één keer per jaar. Bespreek met je huisarts of de GGD wat bij jou past.' },
+      { q: 'Wat als ik tussendoor andere contacten had?', a: 'Dan begint de windowfase voor dat contact opnieuw. Heb je regelmatig nieuwe contacten, dan werkt een vast ritme meestal beter dan losse data.' },
+      { q: 'Wat is PEP?', a: 'Post-expositieprofylaxe: hiv-medicijnen die je ongeveer vier weken slikt en die na een risico een infectie kunnen voorkomen. Je moet er zo snel mogelijk mee beginnen, uiterlijk binnen 72 uur.' },
+      { q: 'Dekt één test alles?', a: 'Nee, één test voor alles bestaat niet. Vraag specifiek naar hiv, syfilis, chlamydia en gonorroe en vertel wat voor seks je had, zodat op de juiste plekken wordt getest.' },
+      { q: 'Worden mijn gegevens opgeslagen?', a: 'Nee. De berekening draait alleen in je browser, zonder server, cookies of analyse van wat je invult. Ook het agendabestand wordt op je eigen apparaat gemaakt.' },
+    ],
+    sourcesTitle: 'Bronnen',
+    sourcesText: 'Termijnen gecontroleerd in december 2026. Waar bronnen verschillen, rekent de tool met de latere datum. In jouw land kunnen andere adviezen gelden.',
+    ctaTitle: 'Testdata van elke connectie op een rij',
+    ctaText: 'In Roster houd je soa-tests per connectie bij en krijg je een herinnering voor de volgende controle. Alles lokaal op je iPhone, zonder account.',
+    hint: { title: 'Je data staan vast.', text: 'Roster herinnert je aan de volgende controle en houdt tests per connectie bij, lokaal op je iPhone.' },
+  },
+
+  es: {
+    title: 'Periodo ventana de ITS: ¿cuándo hacerse la prueba?',
+    description: '¿Cuándo es fiable una prueba de VIH, sífilis, clamidia o gonorrea? Pon una fecha, mira tus días de prueba y guárdalos con discreción. Gratis.',
+    breadcrumb: 'Calculadora del periodo ventana',
+    h1: 'Calculadora del periodo ventana de ITS',
+    lede: 'Hacerse la prueba demasiado pronto da una falsa tranquilidad. Pon una fecha y mira desde cuándo son fiables las pruebas de VIH, sífilis, clamidia y gonorrea.',
+    tool: {
+      contactTitle: 'Después de un contacto',
+      contactHelp: 'Una persona nueva, un condón roto o una noche que te deja dudas.',
+      contactLabel: '¿Cuándo fue?',
+      routineTitle: 'Prueba de rutina',
+      routineHelp: 'Si te haces pruebas con regularidad, sin un motivo concreto.',
+      lastLabel: 'Última prueba',
+      rhythmLabel: 'Tu ritmo',
+      rhythmOptions: ['Cada 3 meses', 'Cada 6 meses', 'Una vez al año'],
+      neutralLabel: 'Título neutro en el calendario («Cita» en lugar de «Prueba de ITS»)',
+      neutralTitle: 'Cita',
+      resultTitle: 'Tus fechas de prueba',
+      empty: 'Pon una fecha y aquí aparecerán tus días de prueba.',
+      invalid: 'Pon una fecha válida que no esté en el futuro.',
+      calendar: 'Al calendario',
+      from: 'Desde el {date}',
+      since: 'Posible desde el {date}',
+      overdue: 'Tocaba el {date}',
+      pepTitle: '¿Posible exposición al VIH en las últimas 72 horas?',
+      pepText: 'No esperes a una prueba. La PEP todavía puede evitar la infección por VIH, pero debe empezar cuanto antes y como máximo a las 72 horas. Ve ahora a urgencias.',
+      windows: [
+        { title: 'Clamidia y gonorrea', text: 'Análisis de orina o muestra con hisopo. Si tuviste sexo oral o anal, pregunta también por muestras de garganta y recto.', cal: 'Prueba de ITS: clamidia, gonorrea' },
+        { title: 'VIH en laboratorio y primera prueba de sífilis', text: 'Análisis de sangre. Un resultado negativo de VIH en laboratorio (antígeno y anticuerpos) ya es fiable. En la sífilis, un negativo aún no es definitivo.', cal: 'Prueba de ITS: VIH (lab.), sífilis' },
+        { title: 'Prueba final de sífilis, prueba rápida o autotest de VIH', text: 'Solo ahora un resultado negativo descarta la sífilis con seguridad. Las pruebas rápidas y los autotests de VIH también son fiables a partir de aquí.', cal: 'Prueba de ITS: sífilis, VIH rápida' },
+      ],
+      routine: { title: 'Próxima prueba de rutina', text: 'También conviene hacerse pruebas antes de acordar con alguien dejar el condón.', cal: 'Prueba de ITS: rutina' },
+      until: 'Hasta tener los resultados, los condones y las barreras de látex te protegen a ti y al resto de tu red.',
+      symptomsTitle: '¿Síntomas, o una pareja con resultado positivo?',
+      symptomsText: 'No esperes a estas fechas: acude cuanto antes a un centro de salud o a una clínica de ITS.',
+      disclaimer: 'Orientación basada en recomendaciones oficiales; no sustituye el consejo médico. Si tomas PrEP o has tomado PEP, los plazos son otros. Consúltalos en tu centro.',
+    },
+    stepsTitle: 'Cómo funciona la calculadora',
+    steps: [
+      { title: 'Pon una fecha', text: 'El día del contacto, tu última prueba de rutina o ambas.' },
+      { title: 'Mira tus días', text: 'Verás desde cuándo es fiable cada prueba y qué puedes hacer ya.' },
+      { title: 'Guárdalos con discreción', text: 'Descarga las fechas como archivo de calendario; si quieres, solo como «Cita».' },
+      { title: 'Busca dónde', text: 'Muchos centros de ITS y asociaciones hacen pruebas gratuitas o a bajo coste.' },
+    ],
+    whyTitle: 'Por qué importa el momento',
+    whyIntro: 'Tras un contagio pasa un tiempo hasta que una prueba puede detectarlo. Ese intervalo se llama periodo ventana y depende de la infección y del tipo de prueba.',
+    why: [
+      { name: 'A las 2 semanas', text: 'Las pruebas de clamidia y gonorrea buscan la propia bacteria, por eso son las más rápidas.' },
+      { name: 'A los 45 días', text: 'La prueba de VIH en laboratorio busca anticuerpos y partes del virus y ya es fiable. También es buen momento para una primera prueba de sífilis.' },
+      { name: 'A los 3 meses', text: 'Las pruebas rápidas y los autotests de VIH necesitan más tiempo. Un negativo en sífilis ya se considera concluyente.' },
+    ],
+    faq: [
+      { q: '¿Cuándo es fiable una prueba de VIH?', a: 'Según los CDC de Estados Unidos, la prueba de laboratorio con sangre de una vena (antígeno y anticuerpos) detecta el VIH entre 18 y 45 días después de la exposición. Las pruebas rápidas y la mayoría de los autotests pueden necesitar hasta 90 días.' },
+      { q: '¿Cada cuánto debo hacerme pruebas si tengo varias parejas?', a: 'El servicio británico SH:24 recomienda cada tres meses si sueles tener sexo con distintas personas, y una vez al año en los demás casos. En tu centro de salud pueden ayudarte a encontrar el intervalo adecuado.' },
+      { q: '¿Y si he tenido otros contactos entretanto?', a: 'El periodo ventana empieza de nuevo con cada contacto. Si conoces a gente nueva a menudo, un ritmo fijo suele funcionar mejor que fechas sueltas.' },
+      { q: '¿Qué es la PEP?', a: 'La profilaxis posexposición: medicación contra el VIH que se toma durante unas cuatro semanas y puede evitar la infección tras una posible exposición. Debe empezar cuanto antes y dentro de las primeras 72 horas.' },
+      { q: '¿Una sola prueba lo cubre todo?', a: 'No, no existe una prueba única para todo. Pide expresamente VIH, sífilis, clamidia y gonorrea, y cuenta qué tipo de sexo tuviste para que tomen muestras en los lugares correctos.' },
+      { q: '¿Se guardan mis datos?', a: 'No. El cálculo se hace solo en tu navegador, sin servidor, sin cookies y sin analizar lo que escribes. El archivo de calendario también se crea en tu dispositivo.' },
+    ],
+    sourcesTitle: 'Fuentes',
+    sourcesText: 'Plazos revisados en diciembre de 2026. Cuando las fuentes difieren, la herramienta usa la fecha más tardía. En tu país puede haber otras recomendaciones.',
+    ctaTitle: 'Las pruebas de cada vínculo, bajo control',
+    ctaText: 'En Roster registras las pruebas de ITS de cada vínculo y recibes un recordatorio para la próxima. Todo en local en tu iPhone, sin cuenta.',
+    hint: { title: 'Tus fechas están listas.', text: 'Roster te recuerda el próximo control y guarda las pruebas de cada vínculo, en local en tu iPhone.' },
+  },
+
+  da: {
+    title: 'Hvornår kan man testes for kønssygdomme? | Roster',
+    description: 'Hvornår er en test for hiv, syfilis, klamydia og gonoré sikker? Skriv en dato, se dine testdage, og gem dem diskret i kalenderen. Gratis.',
+    breadcrumb: 'Testberegner for kønssygdomme',
+    h1: 'Hvornår kan du testes for kønssygdomme?',
+    lede: 'Tester du for tidligt, får du falsk tryghed. Skriv en dato, og se, hvornår test for hiv, syfilis, klamydia og gonoré er pålidelige.',
+    tool: {
+      contactTitle: 'Efter en kontakt',
+      contactHelp: 'En ny partner, et sprunget kondom eller en nat, du er i tvivl om.',
+      contactLabel: 'Hvornår var det?',
+      routineTitle: 'Rutinetest',
+      routineHelp: 'Hvis du bliver testet jævnligt uden en særlig grund.',
+      lastLabel: 'Seneste test',
+      rhythmLabel: 'Din rytme',
+      rhythmOptions: ['Hver 3. måned', 'Hver 6. måned', 'Én gang om året'],
+      neutralLabel: 'Neutral titel i kalenderen (“Aftale” i stedet for “Test for kønssygdomme”)',
+      neutralTitle: 'Aftale',
+      resultTitle: 'Dine testdage',
+      empty: 'Skriv en dato, så vises dine testdage her.',
+      invalid: 'Skriv en gyldig dato, som ikke ligger i fremtiden.',
+      calendar: 'Til kalenderen',
+      from: 'Fra {date}',
+      since: 'Muligt siden {date}',
+      overdue: 'Skulle være taget {date}',
+      pepTitle: 'Risiko for hiv inden for de seneste 72 timer?',
+      pepText: 'Vent ikke på en test. PEP kan stadig forhindre en hiv-infektion, men skal startes hurtigst muligt og senest efter 72 timer. Kontakt en skadestue, en akutmodtagelse eller en infektionsmedicinsk afdeling nu.',
+      windows: [
+        { title: 'Klamydia og gonoré', text: 'Urinprøve eller podning. Har du haft oral- eller analsex, så spørg også efter podning fra svælg og endetarm.', cal: 'Test: klamydia, gonoré' },
+        { title: 'Hiv-test på laboratorium og første syfilistest', text: 'Blodprøve. En negativ hiv-test fra laboratoriet (antigen-antistof-test) er nu pålidelig. Ved syfilis er et negativt svar endnu ikke endeligt.', cal: 'Test: hiv (laboratorium), syfilis' },
+        { title: 'Afsluttende syfilistest, hurtigtest eller hjemmetest for hiv', text: 'Først nu kan et negativt svar med sikkerhed udelukke syfilis. Hurtigtest og hjemmetest for hiv er også først pålidelige herfra.', cal: 'Test: syfilis, hiv-hurtigtest' },
+      ],
+      routine: { title: 'Næste rutinetest', text: 'Det er også en god idé at blive testet, før du aftaler med nogen at droppe kondomet.', cal: 'Test: rutine' },
+      until: 'Indtil du har svarene, beskytter kondomer og slikkelapper både dig og alle andre i dit netværk.',
+      symptomsTitle: 'Symptomer, eller en partner med positivt svar?',
+      symptomsText: 'Så vent ikke på disse datoer. Kontakt din læge eller en klinik med det samme.',
+      disclaimer: 'Vejledende ud fra officielle anbefalinger og ikke en erstatning for lægehjælp. Tager du PrEP, eller har du taget PEP, gælder andre forløb. Tal med din læge om dem.',
+    },
+    stepsTitle: 'Sådan virker beregneren',
+    steps: [
+      { title: 'Skriv en dato', text: 'Dagen for kontakten, din seneste rutinetest eller begge dele.' },
+      { title: 'Se dine dage', text: 'Du kan se, hvornår hver test er pålidelig, og hvad du allerede kan gøre nu.' },
+      { title: 'Gem diskret', text: 'Hent datoerne som kalenderfil, hvis du vil bare som “Aftale”.' },
+      { title: 'Vælg et sted', text: 'Du kan blive testet hos din egen læge eller på en klinik for kønssygdomme.' },
+    ],
+    whyTitle: 'Derfor betyder tidspunktet noget',
+    whyIntro: 'Efter smitte går der tid, før en test kan vise det. Perioden kaldes vinduesperioden, og den afhænger af infektionen og typen af test.',
+    why: [
+      { name: 'Efter 2 uger', text: 'Test for klamydia og gonoré leder efter selve bakterien og virker derfor hurtigst.' },
+      { name: 'Efter godt 6 uger', text: 'Laboratorietesten for hiv leder efter antistoffer og dele af virus og er pålidelig efter 45 dage. For syfilis er det et godt første tidspunkt.' },
+      { name: 'Efter 3 måneder', text: 'Hurtigtest og hjemmetest for hiv kræver længere tid. Et negativt svar for syfilis regnes nu også for sikkert.' },
+    ],
+    faq: [
+      { q: 'Hvornår er en hiv-test sikker?', a: 'Ifølge amerikanske CDC kan en laboratorietest med blod fra en vene (antigen-antistof-test) påvise hiv 18 til 45 dage efter smitte. Tyske RKI angiver højst seks uger. Hurtigtest og de fleste hjemmetest kan kræve op til 90 dage.' },
+      { q: 'Hvor ofte bør jeg testes, hvis jeg har flere partnere?', a: 'Den britiske testtjeneste SH:24 anbefaler hver tredje måned, hvis du jævnligt har sex med forskellige personer, og ellers én gang om året. Din læge kan hjælpe dig med at finde den rette rytme.' },
+      { q: 'Hvad hvis jeg har haft andre kontakter i mellemtiden?', a: 'Så starter vinduesperioden forfra for den nye kontakt. Har du jævnligt nye partnere, fungerer en fast rytme som regel bedre end enkelte datoer.' },
+      { q: 'Hvad er PEP?', a: 'Posteksponeringsprofylakse: hiv-medicin, som tages i cirka fire uger og kan forhindre en infektion efter en mulig udsættelse. Behandlingen skal startes hurtigst muligt og senest efter 72 timer.' },
+      { q: 'Dækker én test det hele?', a: 'Nej, der findes ikke én test for alt. Spørg konkret efter hiv, syfilis, klamydia og gonoré, og fortæl, hvilken slags sex du har haft, så der bliver testet de rigtige steder.' },
+      { q: 'Gemmes mine oplysninger?', a: 'Nej. Beregningen sker kun i din browser, uden server, cookies eller analyse af det, du skriver. Kalenderfilen bliver også lavet på din egen enhed.' },
+    ],
+    sourcesTitle: 'Kilder',
+    sourcesText: 'Fristerne er kontrolleret i december 2026. Hvor kilderne er uenige, bruger værktøjet den seneste dato. Der kan gælde andre anbefalinger i dit land.',
+    ctaTitle: 'Hold styr på test for hver forbindelse',
+    ctaText: 'I Roster noterer du test for kønssygdomme for hver forbindelse og får en påmindelse om den næste. Alt lokalt på din iPhone, uden konto.',
+    hint: { title: 'Dine datoer er klar.', text: 'Roster minder dig om næste kontrol og holder styr på test for hver forbindelse, lokalt på din iPhone.' },
+  },
+
+  sv: {
+    title: 'STI-test: när kan man testa sig? Räkna ut det | Roster',
+    description: 'När är ett test för hiv, syfilis, klamydia och gonorré säkert? Ange ett datum, se dina testdagar och spara dem diskret i kalendern. Gratis.',
+    breadcrumb: 'STI-testkalkylator',
+    h1: 'När kan man testa sig för STI?',
+    lede: 'Testar du dig för tidigt får du falsk trygghet. Ange ett datum och se när tester för hiv, syfilis, klamydia och gonorré blir tillförlitliga.',
+    tool: {
+      contactTitle: 'Efter en kontakt',
+      contactHelp: 'En ny partner, en trasig kondom eller en natt du är osäker på.',
+      contactLabel: 'När var det?',
+      routineTitle: 'Rutintest',
+      routineHelp: 'Om du testar dig regelbundet utan särskild anledning.',
+      lastLabel: 'Senaste testet',
+      rhythmLabel: 'Din rytm',
+      rhythmOptions: ['Var 3:e månad', 'Var 6:e månad', 'En gång om året'],
+      neutralLabel: 'Neutral titel i kalendern (”Tid” i stället för ”STI-test”)',
+      neutralTitle: 'Tid',
+      resultTitle: 'Dina testdagar',
+      empty: 'Ange ett datum så visas dina testdagar här.',
+      invalid: 'Ange ett giltigt datum som inte ligger i framtiden.',
+      calendar: 'Till kalendern',
+      from: 'Från {date}',
+      since: 'Möjligt sedan {date}',
+      overdue: 'Skulle ha gjorts {date}',
+      pepTitle: 'Risk för hiv under de senaste 72 timmarna?',
+      pepText: 'Vänta inte på ett test. PEP kan fortfarande förhindra en hivinfektion men måste påbörjas så snart som möjligt, senast inom 72 timmar. Kontakta en infektionsmottagning eller akutmottagning nu.',
+      windows: [
+        { title: 'Klamydia och gonorré', text: 'Urinprov eller provpinne. Har du haft oral- eller analsex, fråga även om prov från svalg och ändtarm.', cal: 'STI-test: klamydia, gonorré' },
+        { title: 'Hivtest på labb och första syfilistestet', text: 'Blodprov. Ett negativt hivtest från labb (antigen- och antikroppstest) är nu tillförlitligt. För syfilis är ett negativt svar ännu inte slutgiltigt.', cal: 'STI-test: hiv (labb), syfilis' },
+        { title: 'Avslutande syfilistest, snabbtest eller självtest för hiv', text: 'Först nu kan ett negativt svar säkert utesluta syfilis. Snabbtester och självtester för hiv är också tillförlitliga först härifrån.', cal: 'STI-test: syfilis, snabbtest hiv' },
+      ],
+      routine: { title: 'Nästa rutintest', text: 'Testa dig gärna också innan du kommer överens med någon om att sluta använda kondom.', cal: 'STI-test: rutin' },
+      until: 'Tills du har fått svar skyddar kondomer och slicklappar både dig och alla andra i ditt nätverk.',
+      symptomsTitle: 'Symtom, eller en partner som testat positivt?',
+      symptomsText: 'Vänta inte på de här datumen. Kontakta en vårdcentral eller mottagning för sexuell hälsa direkt.',
+      disclaimer: 'Vägledning utifrån officiella rekommendationer, inte en ersättning för medicinsk rådgivning. Om du tar PrEP eller har tagit PEP gäller andra tider. Prata med din mottagning om dem.',
+    },
+    stepsTitle: 'Så fungerar kalkylatorn',
+    steps: [
+      { title: 'Ange ett datum', text: 'Dagen för kontakten, ditt senaste rutintest eller båda.' },
+      { title: 'Se dina dagar', text: 'Du ser när varje test blir tillförlitligt och vad du kan göra redan nu.' },
+      { title: 'Spara diskret', text: 'Ladda ner datumen som kalenderfil, om du vill bara som ”Tid”.' },
+      { title: 'Välj mottagning', text: 'Du kan testa dig på till exempel en vårdcentral, en STI-mottagning eller en ungdomsmottagning.' },
+    ],
+    whyTitle: 'Därför spelar tidpunkten roll',
+    whyIntro: 'Efter en smitta dröjer det innan ett test kan visa den. Den tiden kallas fönsterperiod och beror på infektionen och typen av test.',
+    why: [
+      { name: 'Efter 2 veckor', text: 'Tester för klamydia och gonorré letar efter själva bakterien och fungerar därför snabbast.' },
+      { name: 'Efter drygt 6 veckor', text: 'Labbtestet för hiv letar efter antikroppar och delar av viruset och är tillförlitligt efter 45 dagar. För syfilis är det en bra första tidpunkt.' },
+      { name: 'Efter 3 månader', text: 'Snabbtester och självtester för hiv behöver längre tid. Ett negativt syfilistest räknas nu också som säkert.' },
+    ],
+    faq: [
+      { q: 'När är ett hivtest säkert?', a: 'Enligt amerikanska CDC kan ett labbtest med blod från en ven (antigen- och antikroppstest) påvisa hiv 18 till 45 dagar efter exponering. Tyska RKI anger högst sex veckor. Snabbtester och de flesta självtester kan behöva upp till 90 dagar.' },
+      { q: 'Hur ofta bör jag testa mig om jag har flera partners?', a: 'Den brittiska testtjänsten SH:24 rekommenderar var tredje månad om du regelbundet har sex med olika personer, annars en gång om året. Din mottagning kan hjälpa dig att hitta rätt intervall.' },
+      { q: 'Vad händer om jag haft andra kontakter under tiden?', a: 'Då börjar fönsterperioden om för den nya kontakten. Träffar du nya personer ofta fungerar en fast rytm oftast bättre än enstaka datum.' },
+      { q: 'Vad är PEP?', a: 'Postexpositionsprofylax: hivläkemedel som tas i ungefär fyra veckor och kan förhindra en infektion efter en möjlig exponering. Behandlingen måste börja så snart som möjligt och senast inom 72 timmar.' },
+      { q: 'Täcker ett test allt?', a: 'Nej, det finns inget enskilt test för allt. Be uttryckligen om hiv, syfilis, klamydia och gonorré och berätta vilken typ av sex du haft, så att prov tas på rätt ställen.' },
+      { q: 'Sparas mina uppgifter?', a: 'Nej. Beräkningen görs bara i din webbläsare, utan server, cookies eller analys av det du skriver. Kalenderfilen skapas också på din egen enhet.' },
+    ],
+    sourcesTitle: 'Källor',
+    sourcesText: 'Tiderna kontrollerades i december 2026. Där källorna skiljer sig åt använder verktyget det senare datumet. Andra rekommendationer kan gälla i ditt land.',
+    ctaTitle: 'Ha koll på testerna för varje kontakt',
+    ctaText: 'I Roster noterar du STI-tester för varje kontakt och får en påminnelse om nästa. Allt lokalt på din iPhone, utan konto.',
+    hint: { title: 'Dina datum är klara.', text: 'Roster påminner dig om nästa kontroll och håller koll på tester för varje kontakt, lokalt på din iPhone.' },
+  },
+
+  pt: {
+    title: 'Janela imunológica de ISTs: quando testar? | Roster',
+    description: 'Quando o teste de HIV, sífilis, clamídia ou gonorreia é confiável? Informe uma data, veja seus dias de teste e salve com discrição. Grátis.',
+    breadcrumb: 'Calculadora de janela imunológica',
+    h1: 'Calculadora de janela imunológica de ISTs',
+    lede: 'Testar cedo demais traz uma falsa tranquilidade. Informe uma data e veja a partir de quando os testes de HIV, sífilis, clamídia e gonorreia são confiáveis.',
+    tool: {
+      contactTitle: 'Depois de um contato',
+      contactHelp: 'Uma pessoa nova, uma camisinha que estourou ou uma noite que deixou dúvidas.',
+      contactLabel: 'Quando foi?',
+      routineTitle: 'Teste de rotina',
+      routineHelp: 'Para quem faz testes com regularidade, sem um motivo específico.',
+      lastLabel: 'Último teste',
+      rhythmLabel: 'Seu ritmo',
+      rhythmOptions: ['A cada 3 meses', 'A cada 6 meses', 'Uma vez por ano'],
+      neutralLabel: 'Título neutro no calendário (“Compromisso” em vez de “Teste de IST”)',
+      neutralTitle: 'Compromisso',
+      resultTitle: 'Suas datas de teste',
+      empty: 'Informe uma data e seus dias de teste aparecem aqui.',
+      invalid: 'Informe uma data válida que não esteja no futuro.',
+      calendar: 'Pôr no calendário',
+      from: 'A partir de {date}',
+      since: 'Possível desde {date}',
+      overdue: 'Era para {date}',
+      pepTitle: 'Possível exposição ao HIV nas últimas 72 horas?',
+      pepText: 'Não espere por um teste. A PEP ainda pode evitar a infecção pelo HIV, mas precisa começar o quanto antes, no máximo em 72 horas. Procure agora um pronto-socorro, uma UPA ou um serviço do SUS que ofereça PEP.',
+      windows: [
+        { title: 'Clamídia e gonorreia', text: 'Exame de urina ou coleta com swab. Se você fez sexo oral ou anal, pergunte também sobre coleta na garganta e no reto.', cal: 'Teste de IST: clamídia, gonorreia' },
+        { title: 'HIV em laboratório e primeiro teste de sífilis', text: 'Exame de sangue. Um resultado negativo de HIV em laboratório (antígeno e anticorpos) já é confiável. Na sífilis, um negativo ainda não é definitivo.', cal: 'Teste de IST: HIV (lab.), sífilis' },
+        { title: 'Teste final de sífilis, teste rápido ou autoteste de HIV', text: 'Só agora um resultado negativo descarta a sífilis com segurança. Testes rápidos e autotestes de HIV também só são confiáveis a partir daqui.', cal: 'Teste de IST: sífilis, HIV rápido' },
+      ],
+      routine: { title: 'Próximo teste de rotina', text: 'Também vale testar antes de combinar com alguém de parar de usar camisinha.', cal: 'Teste de IST: rotina' },
+      until: 'Até os resultados saírem, camisinha e barreira de látex protegem você e todo mundo da sua rede.',
+      symptomsTitle: 'Sintomas, ou alguém com quem você se relaciona testou positivo?',
+      symptomsText: 'Não espere por estas datas: procure logo um serviço de saúde.',
+      disclaimer: 'Orientação com base em recomendações oficiais; não substitui avaliação médica. Para quem usa PrEP ou usou PEP, os prazos são outros. Converse com o seu serviço de saúde.',
+    },
+    stepsTitle: 'Como a calculadora funciona',
+    steps: [
+      { title: 'Informe uma data', text: 'O dia do contato, seu último teste de rotina ou os dois.' },
+      { title: 'Veja seus dias', text: 'Você vê quando cada teste passa a ser confiável e o que já dá para fazer hoje.' },
+      { title: 'Salve com discrição', text: 'Baixe as datas como arquivo de calendário; se quiser, só como “Compromisso”.' },
+      { title: 'Escolha onde testar', text: 'No Brasil, o SUS oferece testes gratuitos em unidades básicas de saúde e centros de testagem.' },
+    ],
+    whyTitle: 'Por que o momento importa',
+    whyIntro: 'Depois de uma infecção, leva um tempo até que um teste consiga detectá-la. Esse intervalo se chama janela imunológica e depende da infecção e do tipo de teste.',
+    why: [
+      { name: 'Após 2 semanas', text: 'Os testes de clamídia e gonorreia procuram a própria bactéria, por isso são os mais rápidos.' },
+      { name: 'Após 45 dias', text: 'O teste de HIV em laboratório procura anticorpos e partes do vírus e já é confiável. Também é um bom momento para um primeiro teste de sífilis.' },
+      { name: 'Após 3 meses', text: 'Testes rápidos e autotestes de HIV precisam de mais tempo. Um negativo de sífilis agora também é considerado conclusivo.' },
+    ],
+    faq: [
+      { q: 'Quando o teste de HIV é confiável?', a: 'Segundo o CDC, dos Estados Unidos, o teste de laboratório com sangue da veia (antígeno e anticorpos) detecta o HIV de 18 a 45 dias após a exposição. Testes rápidos e a maioria dos autotestes podem levar até 90 dias.' },
+      { q: 'Com que frequência devo testar se tenho vários parceiros?', a: 'O serviço britânico SH:24 recomenda a cada três meses para quem costuma fazer sexo com pessoas diferentes e uma vez por ano nos demais casos. O serviço de saúde pode ajudar você a definir o intervalo certo.' },
+      { q: 'E se eu tive outros contatos nesse meio-tempo?', a: 'A janela recomeça a cada novo contato. Se você conhece pessoas novas com frequência, um ritmo fixo costuma funcionar melhor do que datas avulsas.' },
+      { q: 'O que é PEP?', a: 'Profilaxia pós-exposição: medicamentos contra o HIV tomados por 28 dias que podem evitar a infecção depois de uma possível exposição. Ela precisa começar o quanto antes, em até 72 horas.' },
+      { q: 'Um teste só cobre tudo?', a: 'Não, não existe um teste único para tudo. Peça especificamente HIV, sífilis, clamídia e gonorreia e conte que tipo de sexo você fez, para que a coleta seja feita nos lugares certos.' },
+      { q: 'Meus dados ficam salvos?', a: 'Não. O cálculo acontece só no seu navegador, sem servidor, sem cookies e sem análise do que você escreve. O arquivo de calendário também é criado no seu aparelho.' },
+    ],
+    sourcesTitle: 'Fontes',
+    sourcesText: 'Prazos verificados em dezembro de 2026. Quando as fontes divergem, a ferramenta usa a data mais tardia. No seu país podem valer outras recomendações.',
+    ctaTitle: 'Os testes de cada conexão sob controle',
+    ctaText: 'No Roster você registra os testes de ISTs de cada conexão e recebe um lembrete para o próximo. Tudo local no seu iPhone, sem conta.',
+    hint: { title: 'Suas datas estão prontas.', text: 'O Roster lembra você do próximo controle e guarda os testes de cada conexão, tudo local no seu iPhone.' },
+  },
+};

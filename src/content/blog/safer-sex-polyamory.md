@@ -13,6 +13,8 @@ With more people in your life comes more responsibility to keep everyone well in
 
 The more connections you have, the more people are relying, directly or indirectly, on your information being accurate. Regular testing – commonly every few months, depending on your personal situation and that of your partners – is not a reaction to suspicion, it is simply good practice. Think of it like a dental check-up: you do not go because something specific is wrong, but because regular checks catch things early and give everyone peace of mind.
 
+How soon a test becomes reliable after a contact depends on the infection. The [STI window period calculator](/en/sti-window-period-calculator/) gives you the right dates and can add them to your calendar discreetly.
+
 ## Having the conversation without the awkwardness
 
 The trick is bringing it up early and casually, not as a big, stiff announcement in the middle of an intimate moment. A simple line often does it: "I test every few months, my last result was in [month] – how do you handle it?" That signals it is normal for you and invites the other person to be just as open. Ideally, discuss status and protection before things get intimate, not after. And it is completely fine to ask without apologizing for it. If someone gets defensive or evasive when you ask, that tells you something important about how well you will be able to work together going forward.
