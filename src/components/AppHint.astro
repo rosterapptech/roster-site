@@ -1,0 +1,100 @@
+---
+// App-Hinweis in den Tools: bleibt versteckt, bis die Person etwas exportiert
+// hat. Das Tool meldet das ueber das Event "tool:exported" an seinem
+// Wurzelelement – ohne Inhalt, es verlaesst nichts den Browser.
+//
+// Oeffnet bewusst in einem neuen Tab: die Tools speichern nichts, im selben
+// Tab ginge die Arbeit verloren (bzw. kaeme die beforeunload-Warnung).
+import type { AppHintText } from '../i18n/appHint';
+
+interface Props {
+  hint: AppHintText;
+  button: string;
+  close: string;
+  /** App-Store-Link mit eigenem Kuerzel, z. B. appStoreUrl('map-de-x') */
+  href: string;
+}
+
+const { hint, button, close, href } = Astro.props;
+---
+
+<aside class="app-hint" data-app-hint hidden>
+  <div class="ah-text">
+    <strong>{hint.title}</strong>
+    <p>{hint.text}</p>
+  </div>
+  <a class="btn btn-primary ah-btn" {href} target="_blank" rel="noopener">{button}</a>
+  <button type="button" class="ah-close" data-app-hint-close aria-label={close}>✕</button>
+</aside>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-app-hint]').forEach((box) => {
+    let dismissed = false;
+    box.parentElement?.addEventListener('tool:exported', () => {
+      if (!dismissed) box.hidden = false;
+    });
+    box.querySelector('[data-app-hint-close]')?.addEventListener('click', () => {
+      dismissed = true;
+      box.hidden = true;
+    });
+  });
+</script>
+
+<style>
+  .app-hint {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    margin: 14px 0;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--purple);
+    border-radius: var(--radius);
+  }
+  .app-hint[hidden] {
+    display: none;
+  }
+  .ah-text {
+    flex: 1 1 240px;
+    padding-right: 24px;
+    font-size: 0.92rem;
+  }
+  .ah-text p {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+  }
+  .ah-btn {
+    margin-right: 24px;
+    padding: 11px 18px;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 620px) {
+    .ah-btn {
+      width: 100%;
+      margin-right: 0;
+      justify-content: center;
+      text-align: center;
+    }
+  }
+  .ah-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .ah-close:hover {
+    color: var(--text);
+  }
+  @media print {
+    .app-hint {
+      display: none !important;
+    }
+  }
+</style>

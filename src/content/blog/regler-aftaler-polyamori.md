@@ -43,6 +43,8 @@ Næppe noget emne skaber så meget diskussion i polyamori som spørgsmålet om, 
 
 Nogle grænser er ikke urimelige regler, men legitime personlige grænser – f.eks. "Jeg ønsker ikke, at dates finder sted i vores fælles seng" angår direkte din egen livssituation og er ikke et overgreb på en andens autonomi. Forskellen ligger i, om en aftale beskytter dit eget liv, eller om den forsøger at kontrollere en anden persons adfærd og følelser.
 
+Vil I skrive jeres aftaler ned med det samme, kan I bruge [skabelonen til en polyamori-aftale](/da/polyamori-aftale-skabelon/): sæt kryds ved færdige punkter, tilføj jeres egne, og gem som PDF. Gratis, uden konto, og intet forlader jeres browser.
+
 ## Hold styr på jeres aftaler
 
 Aftaler, der ikke bliver noteret nogen steder, udviskes med tiden – alle husker dem lidt forskelligt. **Roster** giver plads til at notere vigtige aftaler for hver forbindelse i dit [polycule](/da/blog/hvad-er-et-polycule/), så intet går tabt i hukommelsens tåge. Alle data forbliver lokale på din enhed.

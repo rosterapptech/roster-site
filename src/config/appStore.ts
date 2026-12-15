@@ -16,6 +16,8 @@
 //   test-{lang}         Polyamorie-Test
 //   map-{lang}          Polycule-Map-Generator
 //   menu-{lang}         Beziehungs-Menue
+//   agree-{lang}        Vereinbarungs-Generator
+//   map-/menu-/agree-{lang}-x   Hinweis direkt nach dem Export im Tool
 //   rp-{lang}           Roster-Polyamorie-Landingpage
 //   sb-{lang}           Smart App Banner auf allen anderen Seiten
 

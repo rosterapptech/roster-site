@@ -108,6 +108,8 @@ const options = [
     </div>
   </div>
 
+  <slot name="after-export" />
+
   {people.map((p, i) => (
     <div
       class="rm-panel"
@@ -430,6 +432,8 @@ const options = [
       return lines.join('\n');
     }
 
+    const exported = () => root.dispatchEvent(new CustomEvent('tool:exported'));
+
     $('[data-copy]').addEventListener('click', async (e) => {
       const btn = e.currentTarget as HTMLButtonElement;
       try {
@@ -440,6 +444,7 @@ const options = [
         // Zwischenablage gesperrt (z. B. unsicherer Kontext) – Text zum Markieren anzeigen.
         window.prompt(t.copy, asText());
       }
+      exported();
     });
 
     $('[data-print]').addEventListener('click', () => {
@@ -447,6 +452,7 @@ const options = [
       root.dataset.printTitle =
         active === 'compare' ? `${t.docTitle} – ${nameOf('a')} & ${nameOf('b')}` : `${t.docTitle} – ${nameOf(active as Person)}`;
       window.print();
+      exported();
     });
 
     // ----- Zuruecksetzen -----

@@ -43,6 +43,8 @@ Weinig onderwerpen zorgen binnen polyamorie voor zoveel discussie als de vraag w
 
 Sommige grenzen zijn geen oneerlijke regels, maar legitieme persoonlijke grenzen – zoals "Ik wil niet dat er dates plaatsvinden in ons gedeelde bed" raakt direct je eigen leefsituatie en is geen inbreuk op de autonomie van iemand anders. Het verschil zit erin of een afspraak je eigen leven beschermt, of het gedrag en de gevoelens van iemand anders probeert te controleren.
 
+Willen jullie je afspraken meteen opschrijven? Gebruik het [template voor polyamorie-afspraken](/nl/polyamorie-afspraken-template/): vink punten aan, voeg eigen afspraken toe en bewaar alles als pdf. Gratis, zonder account, en niets verlaat je browser.
+
 ## Afspraken overzichtelijk houden
 
 Afspraken die nergens worden vastgelegd, vervagen na verloop van tijd – iedereen herinnert zich ze net iets anders. **Roster** biedt ruimte om belangrijke afspraken bij elke connectie in jouw [polycule](/nl/blog/wat-is-een-polycule/) vast te leggen, zodat niets verloren gaat in de mist van het geheugen. Alle data blijft daarbij lokaal op je apparaat.

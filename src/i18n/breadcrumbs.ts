@@ -3,6 +3,7 @@ import { withSlash } from './url';
 import { rosterPolyPath } from './rosterPolyPath';
 import { polyculePath } from './polyculePath';
 import { menuPath } from './menuPath';
+import { agreementPath } from './agreementPath';
 
 const homeUrl = (lang: Lang) => (lang === 'de' ? '/' : `/${lang}/`);
 const blogUrl = (lang: Lang) => withSlash(lang === 'de' ? '/blog' : `/${lang}/blog`);
@@ -63,5 +64,13 @@ export function menuBreadcrumb(lang: Lang, name: string, site: URL) {
   return list(site, [
     { name: 'Roster', path: homeUrl(lang) },
     { name, path: withSlash(menuPath(lang)) },
+  ]);
+}
+
+/** BreadcrumbList-Node (ohne @context, fuer Einbettung in @graph). */
+export function agreementBreadcrumb(lang: Lang, name: string, site: URL) {
+  return list(site, [
+    { name: 'Roster', path: homeUrl(lang) },
+    { name, path: withSlash(agreementPath(lang)) },
   ]);
 }

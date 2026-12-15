@@ -43,6 +43,8 @@ Os **acordos**, por outro lado, são construídos em conjunto, entre todas as pe
 
 Alguns limites não são regras injustas, mas limites pessoais legítimos; por exemplo, "não quero que encontros aconteçam na nossa cama compartilhada" afeta diretamente sua própria vida e não invade a autonomia de outra pessoa. A diferença está em se um pacto protege sua própria vida ou tenta controlar o comportamento e os sentimentos de outra pessoa.
 
+Para colocar tudo por escrito agora mesmo, usem o [modelo de acordo de poliamor](/pt/modelo-acordo-poliamoria/): marquem pontos prontos, adicionem os seus e salvem em PDF. Grátis, sem conta, e nada sai do navegador de vocês.
+
 ## Mantenha o controle sobre seus acordos
 
 Acordos que não são anotados em lugar nenhum tendem a se embaçar com o tempo: cada pessoa se lembra deles de um jeito um pouco diferente. O **Roster** te dá um lugar para registrar os acordos-chave de cada conexão no seu [polycule](/pt/blog/o-que-e-um-polycule/), para que nada se perca na neblina da memória. Todos os dados permanecem locais no seu dispositivo.

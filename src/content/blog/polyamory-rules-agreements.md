@@ -43,6 +43,8 @@ Few topics generate as much discussion in polyamory as the question of which arr
 
 Some boundaries aren't unfair rules but legitimate personal limits – for instance, "I don't want dates to happen in our shared bed" directly concerns your own living situation and isn't an intrusion on someone else's autonomy. The difference lies in whether an arrangement protects your own life or tries to control another person's behavior and feelings.
 
+If you want to write yours down right away, use the [polyamory agreement template](/en/polyamory-agreement-template/): tick ready-made points, add your own and save it as a PDF. Free, no account, and nothing leaves your browser.
+
 ## Keeping track of your agreements
 
 Agreements that aren't written down anywhere tend to blur over time – everyone remembers them slightly differently. **Roster** gives you a place to record key agreements for every connection in your [polycule](/en/blog/what-is-a-polycule/), so nothing gets lost in the fog of memory. All data stays local on your device.

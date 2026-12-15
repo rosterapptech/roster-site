@@ -130,6 +130,7 @@ const PAGE_ALTERNATES = new Map([
   ),
   ...slugPageAlternates(readSlugMap('./src/i18n/polyculePath.ts', 'POLYCULE_SLUG')),
   ...slugPageAlternates(readSlugMap('./src/i18n/menuPath.ts', 'MENU_SLUG')),
+  ...slugPageAlternates(readSlugMap('./src/i18n/agreementPath.ts', 'AGREEMENT_SLUG')),
 ]);
 
 // lastmod pro Pfad aus dem Blog-Frontmatter (updatedDate vor pubDate).

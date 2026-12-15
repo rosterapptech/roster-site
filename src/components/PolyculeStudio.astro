@@ -124,6 +124,8 @@ const COLORS = ['#8b5cf6', '#f0789f', '#4fd6c2', '#c4b5fd', '#e8b04b', '#6fb3ef'
     <input type="file" accept="application/json,.json" data-file hidden />
   </div>
 
+  <slot name="after-export" />
+
   <div class="studio-stage">
     <svg
       data-canvas
@@ -945,6 +947,7 @@ const COLORS = ['#8b5cf6', '#f0789f', '#4fd6c2', '#c4b5fd', '#e8b04b', '#6fb3ef'
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
       dirty = false;
+      root.dispatchEvent(new CustomEvent('tool:exported'));
     }
 
     /** Klon der Zeichenflaeche als eigenstaendiges SVG – ohne Auswahlringe,

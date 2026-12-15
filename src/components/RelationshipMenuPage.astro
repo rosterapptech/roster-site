@@ -6,11 +6,15 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+import AppHint from './AppHint.astro';
+import { HINT_CLOSE, MENU_HINT } from '../i18n/appHint';
 import RelationshipMenu from './RelationshipMenu.astro';
 import type { Lang } from '../i18n/ui';
 import { MENU_CONTENT, MENU_RELATED_KEYS } from '../i18n/menuContent';
 import { menuCategories } from '../i18n/menuItems';
 import { MENU_SLUG, menuPath } from '../i18n/menuPath';
+import { AGREEMENT_CONTENT } from '../i18n/agreementContent';
+import { agreementPath } from '../i18n/agreementPath';
 import { slugAlternates } from '../i18n/slugAlternates';
 import { menuBreadcrumb } from '../i18n/breadcrumbs';
 
@@ -24,15 +28,18 @@ const c = MENU_CONTENT[lang];
 const APP_STORE_URL = appStoreUrl(`menu-${lang}`);
 
 const posts = await getCollection('blog');
-const related = MENU_RELATED_KEYS.map((key) =>
+const articles = MENU_RELATED_KEYS.map((key) =>
   posts.find((p) => p.data.lang === lang && p.data.translationKey === key),
 )
   .filter((p) => p !== undefined)
-  .slice(0, 3)
+  .slice(0, 2)
   .map((p) => ({
     href: lang === 'de' ? `/blog/${p.id}/` : `/${lang}/blog/${p.id}/`,
     title: p.data.title,
   }));
+
+// Erst das Schwester-Tool, dann zwei Artikel.
+const related = [{ href: agreementPath(lang), title: AGREEMENT_CONTENT[lang].h1 }, ...articles];
 
 const canonical = new URL(menuPath(lang), Astro.site!).href;
 
@@ -95,7 +102,15 @@ const schema = {
 
     <section class="studio-section">
       <div class="container">
-        <RelationshipMenu t={c.tool} categories={menuCategories(lang)} />
+        <RelationshipMenu t={c.tool} categories={menuCategories(lang)}>
+          <AppHint
+            slot="after-export"
+            hint={MENU_HINT[lang]}
+            button={c.ctaButton}
+            close={HINT_CLOSE[lang]}
+            href={appStoreUrl(`menu-${lang}-x`)}
+          />
+        </RelationshipMenu>
       </div>
     </section>
 

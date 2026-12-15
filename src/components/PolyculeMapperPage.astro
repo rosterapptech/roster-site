@@ -6,6 +6,8 @@ import { appStoreUrl } from '../config/appStore';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+import AppHint from './AppHint.astro';
+import { HINT_CLOSE, MAP_HINT } from '../i18n/appHint';
 import PolyculeStudio from './PolyculeStudio.astro';
 import type { Lang } from '../i18n/ui';
 import { POLYCULE_CONTENT } from '../i18n/polyculeContent';
@@ -86,7 +88,15 @@ const schema = {
 
     <section class="studio-section">
       <div class="container">
-        <PolyculeStudio t={c.studio} />
+        <PolyculeStudio t={c.studio}>
+          <AppHint
+            slot="after-export"
+            hint={MAP_HINT[lang]}
+            button={c.ctaButton}
+            close={HINT_CLOSE[lang]}
+            href={appStoreUrl(`map-${lang}-x`)}
+          />
+        </PolyculeStudio>
       </div>
     </section>
 

@@ -43,6 +43,8 @@ Kaum ein Thema sorgt in der Polyamorie für so viel Diskussion wie die Frage, we
 
 Manche Grenzen sind keine unfairen Regeln, sondern legitime persönliche Grenzen – etwa "Ich möchte nicht, dass Dates in unserem gemeinsamen Bett stattfinden" betrifft direkt die eigene Lebensrealität und ist kein Übergriff auf die Autonomie einer anderen Person. Der Unterschied liegt darin, ob eine Absprache das eigene Leben schützt oder das Verhalten und die Gefühle einer anderen Person kontrollieren will.
 
+Wenn ihr eure Absprachen gleich aufschreiben wollt, hilft die [Vorlage für eure Polyamorie-Vereinbarung](/polyamorie-vereinbarung-vorlage/): Bausteine ankreuzen, eigene Punkte ergänzen, als PDF sichern. Kostenlos, ohne Konto, und nichts davon verlässt euren Browser.
+
 ## Vereinbarungen im Blick behalten
 
 Vereinbarungen, die nirgendwo festgehalten werden, verschwimmen mit der Zeit – jeder erinnert sich anders daran. **Roster** bietet Raum, um wichtige Absprachen zu jeder Verbindung in deinem [Polycule](/blog/was-ist-ein-polycule/) festzuhalten, sodass nichts im Gedächtnisnebel verloren geht. Alle Daten bleiben dabei lokal auf deinem Gerät.

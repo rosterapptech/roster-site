@@ -43,6 +43,8 @@ Knappt något ämne skapar så mycket diskussion inom polyamori som frågan om v
 
 Vissa gränser är inte orättvisa regler utan legitima personliga gränser – till exempel "jag vill inte att dejter äger rum i vår gemensamma säng" berör direkt din egen livssituation och är inte ett intrång på någon annans autonomi. Skillnaden ligger i om en överenskommelse skyddar ditt eget liv eller försöker kontrollera någon annans beteende och känslor.
 
+Vill ni skriva ner era överenskommelser direkt kan ni använda [mallen för polyamori-överenskommelser](/sv/polyamori-overenskommelse-mall/): kryssa i färdiga punkter, lägg till egna och spara som PDF. Gratis, utan konto, och inget lämnar er webbläsare.
+
 ## Håll koll på era överenskommelser
 
 Överenskommelser som inte skrivs ner någonstans suddas ut med tiden – alla minns dem lite olika. **Roster** ger dig utrymme att notera viktiga överenskommelser för varje koppling i ditt [polycule](/sv/blog/vad-ar-ett-polycule/), så att inget försvinner i minnets dimma. All data stannar lokalt på din enhet.
